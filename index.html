@@ -223,8 +223,6 @@ footer ol{padding-left:16px;margin:6px 0 0}
 
 
 
-<div class="kick">Golem · December 2026</div>
-
 <svg id="opts" viewBox="0 0 1040 100" role="img" aria-label="Your options on one scale"></svg>
 <div class="optlist" id="optlist"></div>
 
@@ -274,7 +272,7 @@ footer ol{padding-left:16px;margin:6px 0 0}
     </div>
     <div class="bgrp grow2"><span class="bl">Buildable height</span>
       <div class="hrow">
-        <input type="range" class="fill" id="h" min="2.41" max="6.07" step="0.01" value="4.00">
+        <input type="range" class="fill" id="h" min="2" max="6" step="0.1" value="4">
         <span class="v" id="hv">4.00</span>
       </div>
       <div class="ticks" id="ticks"></div>
@@ -300,9 +298,9 @@ footer ol{padding-left:16px;margin:6px 0 0}
       <span class="bh" id="yrsbh">Years until the keys; waiting costs 5% a year</span>
     </div>
     <div class="bgrp grow"><span class="bl">Flat price (€/m²)</span>
-      <div class="amrow"><input type="range" class="fill" id="price" min="900" max="1550" step="10" value="1300">
-        <span class="v" id="pricev">€1,300</span></div>
-      <span class="bh">12 projects with lists: €996–€1,550, median €1,222</span>
+      <div class="amrow"><input type="range" class="fill" id="price" min="1000" max="1500" step="10" value="1200">
+        <span class="v" id="pricev">€1,200</span></div>
+      <span class="bh">asking prices: €1,000–€1,500, median €1,200</span>
     </div>
     <div class="bgrp grow"><span class="bl">Target to solve for</span>
       <div class="amrow"><input type="range" class="fill" id="target" min="100000" max="3000000" step="5000" value="1000000">
@@ -367,13 +365,13 @@ footer ol{padding-left:16px;margin:6px 0 0}
 
 <footer>
   <b>Model.</b> Value = share × height × land × flat price, less 3% agent, 15% tax over a
-  €155,000 basis, discounted 5% a year with no price growth. Unit spread ±20%. The flat price is
-  the one figure to move if you think the market is asking more than it pays.
+  €150,000 basis, discounted 5% a year with no price growth. Unit spread ±20%. Nothing here is
+  a forecast: the permit is not granted.
   <ol>
-    <li>Flat price: 354 Kryemëdhenj listings median €1,300/m²; the 12 projects with published lists median €1,222. Both are asking prices.</li>
-    <li>Heights: four council decisions on this street, 2.41 to 6.07. Floors = intensity ÷ footprint.</li>
-    <li>Share norms: Albania ~30%; Greece 30–50% (Piraeus 35–50, prime Athens up to 50); Turkey 30–60%, Istanbul often 50–60%.</li>
-    <li>Tax: 15% on the gain; the 5% revaluation window closes 31 December 2026.</li>
+    <li>Flat price: local asking prices €1,000–€1,500/m²; €1,200 used.</li>
+    <li>Heights: local permits, intensity 2 to 6. Floors = intensity ÷ footprint.</li>
+    <li>Share: 30% is the usual ask; above 40% is uncommon.</li>
+    <li>Tax: 15% on the gain; a revaluation can cut it to 5%.</li>
   </ol>
 </footer>
 
@@ -383,9 +381,9 @@ footer ol{padding-left:16px;margin:6px 0 0}
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var BASIS=155000, DISC=Math.pow(1.05,3), HEIGHTS=[2.41,3.70,4.80,6.07];
+var BASIS=150000, DISC=Math.pow(1.05,3), HEIGHTS=[2,3,4,5,6];
 
-var ST={mode:"cash",amount:650000,area:1000,h:4.00,mult:1,years:3,share:0.17,cov:0.5,price:1300,target:1000000};
+var ST={mode:"cash",amount:650000,area:1000,h:4.00,mult:1,years:3,share:0.17,cov:0.5,price:1200,target:1000000};
 
 function net(m2,p,years){
   var g=m2*p, after=g*0.97, tax=0.15*Math.max(0,after-BASIS);
@@ -409,7 +407,7 @@ function shareFor(target,h){
   return per>0?target/per:0;
 }
 function heightFor(target,s){
-  var lo=2.41,hi=6.07;
+  var lo=2,hi=6;
   if(value(s,hi,ST.mult,ST.years,ST.area)<target)return null;
   for(var k=0;k<30;k++){var m=(lo+hi)/2;if(value(s,m,ST.mult,ST.years,ST.area)<target)lo=m;else hi=m;}
   return (lo+hi)/2;
@@ -497,7 +495,7 @@ $("target").addEventListener("input",function(){ST.target=+this.value;$("targetv
 
 /* ---------- surface ---------- */
 var SU={x0:70,x1:940,y0:30,y1:352};
-var DX=2.3,DXE=6.2,DY=0.05,DYE=0.50;
+var DX=1.8,DXE=6.2,DY=0.05,DYE=0.50;
 function sx(I){return SU.x0+(I-DX)/(DXE-DX)*(SU.x1-SU.x0)}
 function sy(s){return SU.y1-(s-DY)/(DYE-DY)*(SU.y1-SU.y0)}
 function ix(x){return DX+(x-SU.x0)/(SU.x1-SU.x0)*(DXE-DX)}
@@ -538,16 +536,16 @@ function buildSurface(){
     if(pts.length>1)
       s+="<path d='M"+pts.map(function(p){return p[0]+","+p[1]}).join("L")+
          "' fill='none' stroke='#fff' stroke-width='1.3' opacity='.9'/>";
-    var e=levelAt(L,6.07);
+    var e=levelAt(L,6);
     if(e!==null)s+="<text x='"+(SU.x1+7)+"' y='"+(sy(e)+4)+"' class='num-b'>"+eurk(L)+"</text>";
   }
   s+="<rect x='"+SU.x0+"' y='"+SU.y0+"' width='"+(SU.x1-SU.x0)+"' height='"+(SU.y1-SU.y0)+
      "' fill='none' stroke='#dcd6ca'/>";
-  for(var t=2.4;t<=6.01;t+=0.4){
+  for(var t=2;t<=6.01;t+=0.5){
     s+="<line x1='"+sx(t)+"' y1='"+SU.y1+"' x2='"+sx(t)+"' y2='"+(SU.y1+5)+"' stroke='#b9b3a6'/>";
     s+="<text x='"+sx(t)+"' y='"+(SU.y1+18)+"' class='axis' text-anchor='middle'>"+t.toFixed(1)+"</text>";
   }
-  [2.41,3.70,4.80,6.07].forEach(function(t){
+  [2,3,4,5,6].forEach(function(t){
     s+="<line x1='"+sx(t)+"' y1='"+SU.y1+"' x2='"+sx(t)+"' y2='"+(SU.y1+9)+"' stroke='#1f5f5b' stroke-width='1.5'/>";
   });
   [5,10,15,20,25,30,35,40,45,50].forEach(function(t){
@@ -563,7 +561,7 @@ function buildSurface(){
   if(tpts.length>1){
     s+="<path d='M"+tpts.map(function(p){return p[0]+","+p[1]}).join("L")+
        "' fill='none' stroke='#b5734f' stroke-width='2.6' opacity='.95'/>";
-    var te=levelAt(ST.target,6.07);
+    var te=levelAt(ST.target,6);
     if(te!==null)s+="<text x='"+(SU.x1+7)+"' y='"+(sy(te)+16)+"' class='axis-s' style='fill:#b5734f'>target</text>";
   }
   s+="<text x='"+SU.x0+"' y='"+(SU.y0-10)+"' class='axis'>share of the building</text>";
@@ -587,7 +585,7 @@ function updateMarker(){
 
 /* ---------- floors heatmap ---------- */
 function drawFloors(){
-  var hs=[2.41,3.70,4.00,4.80,6.07], cs=[0.3,0.4,0.5,0.6,0.7];
+  var hs=[2,3,4,5,6], cs=[0.3,0.4,0.5,0.6,0.7];
   var L=44,R=470,T=16,B=190;
   var cw=(R-L)/hs.length, ch=(B-T)/cs.length;
   var s="";
@@ -623,7 +621,7 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a
 function gauss(rnd){rnd=rnd||Math.random;var u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();
   return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function drawECDF(){
-  var HS=[2.41,3.70,4.00,4.80,6.07];
+  var HS=[2,3,4,5,6];
   var W=500,H=330,pl=44,pr=10,pt=12,pb=24;
   var n=2500,rnd=mulberry32(4242),series=[],maxv=0;
   HS.forEach(function(hh){
@@ -683,7 +681,7 @@ function drawTornado(){
     return valueAt(0.30,ST.h,ST.mult,v,ST.area,P);
   }
   var rows=[
-    ["Height",  f("h",2.41), f("h",6.07), f("h",2.41), f("h",6.07)],
+    ["Height",  f("h",2), f("h",6), f("h",2), f("h",6)],
     ["Share",   f("s",0.223),f("s",0.377),f("s",0.20), f("s",0.40)],
     ["Flats",   f("u",0.84), f("u",1.16), f("u",0.80), f("u",1.20)],
     ["Price",   f("p",P*0.872),f("p",P*1.128),f("p",P*0.85),f("p",P*1.15)],
@@ -717,8 +715,8 @@ function drawTornado(){
 /* ---------- two-axis heatmap ---------- */
 var VARS=[
   {k:"share",n:"share",min:0.05,max:0.40,fmt:function(v){return Math.round(v*100)+"%"}},
-  {k:"height",n:"height",min:2.41,max:6.07,fmt:function(v){return v.toFixed(1)}},
-  {k:"price",n:"price",min:900,max:1550,fmt:function(v){return "€"+Math.round(v)}},
+  {k:"height",n:"height",min:2,max:6,fmt:function(v){return v.toFixed(0)}},
+  {k:"price",n:"price",min:1000,max:1500,fmt:function(v){return "€"+Math.round(v)}},
   {k:"years",n:"years",min:1,max:6,fmt:function(v){return v.toFixed(0)+"y"}},
   {k:"land",n:"land",min:500,max:2000,fmt:function(v){return Math.round(v)+"m²"}},
   {k:"flats",n:"flats",min:0.8,max:1.2,fmt:function(v){return (v>=1?"+":"")+Math.round((v-1)*100)+"%"}}
@@ -828,7 +826,7 @@ function drawWaterfall(){
     Math.round(effPrice()).toLocaleString("en-GB")+"</b> a sellable metre ("+cuts+
     "), less <b>"+eurk(agent)+"</b> agent, <b>"+eurk(tax)+"</b> tax, and <b>"+
     eurk(wait)+"</b> for waiting "+(ST.years)+" years — <b>"+eurk(today)+
-    "</b> in your hand today. Revalue before 31 December 2026 to pay 5% instead of 15% on the step-up.";
+    "</b> in your hand today. A revaluation can cut the tax on the step-up from 15% to 5%.";
 }
 
 /* ---------- ladder ---------- */
@@ -843,17 +841,17 @@ function drawLadder(){
       (offer>=v?"+":"−")+eurk(Math.abs(offer-v))+"</td></tr>";
   }
   $("lad").innerHTML=s;
-  $("ladsub").textContent="at height "+ST.h.toFixed(2)+" · Albania 30% · Greece 40%";
+  
 }
 
 /* ---------- verdict ---------- */
 function verdict(sh){
   if(sh<0.20) return ["Undersell","bad","the rest stays with the building"];
   if(sh<0.27) return ["Low end","bad","inside the range, at the bottom"];
-  if(sh<0.33) return ["Fair","ok","the Albanian norm pays this"];
-  if(sh<0.40) return ["Above Albania","ok","above 30%, below the Greek norm"];
-  if(sh<0.50) return ["Regional","ok","Greece 30–50%, Turkey 30–60%"];
-  return ["Beyond region","bad","above anything in the region"];
+  if(sh<0.33) return ["Fair","ok","the usual norm pays this"];
+  if(sh<0.40) return ["Above norm","ok","above 30%, still plausible"];
+  if(sh<0.50) return ["Regional","ok","at the top of what is seen here"];
+  return ["Beyond region","bad","above anything seen here"];
 }
 function render(){
   var sh=ST.share;
@@ -897,7 +895,7 @@ function render(){
   var sT=shareFor(ST.target,ST.h), hT=heightFor(ST.target,sh);
   $("goal").innerHTML="To reach <b>"+eurk(ST.target)+"</b>: <b>"+
     (sT>1?">100%":Math.round(sT*100)+"%")+"</b> at height "+ST.h.toFixed(2)+
-    (hT===null?" — or no height within 2.41–6.07 at "+Math.round(sh*100)+"%."
+    (hT===null?" — or no height within 2–6 at "+Math.round(sh*100)+"%."
               :" — or <b>"+hT.toFixed(1)+"</b> at the current "+Math.round(sh*100)+"%.");
   var gap=0.30-sh, needH=0.30*ST.h/sh;
   $("mind").innerHTML=gap<=0
@@ -906,9 +904,9 @@ function render(){
       Math.round(gap*gfa).toLocaleString("en-GB")+" m²</b> at average quality. Paid in the worst flats, "+
       "the same value needs <b>"+needW.toLocaleString("en-GB")+" m²</b> — "+
       Math.round((needW/m2fair-1)*100)+"% more area. "+
-      (needH<=6.07
+      (needH<=6
         ? "Height alone could close it: it would take intensity <b>"+needH.toFixed(1)+"</b> instead of "+ST.h.toFixed(2)+"."
-        : "Height cannot close it: it would take intensity <b>"+needH.toFixed(1)+"</b>, and the most granted here is 6.07.");
+        : "Height cannot close it: it would take intensity <b>"+needH.toFixed(1)+"</b>, and the most seen here is 6.");
 
   updateTicks();
   var v0=net(0.30*gfa,effPrice(),0), vN=value(0.30,ST.h,1,ST.years,ST.area);
@@ -958,7 +956,7 @@ function drawOpts(){
     var r=svg.getBoundingClientRect();
     var x=(e.clientX-r.left)/r.width*1040;
     var y=(e.clientY-r.top)/r.height*420;
-    ST.h=Math.round(Math.max(2.41,Math.min(6.07,ix(x)))*100)/100;
+    ST.h=Math.round(Math.max(2,Math.min(6,ix(x)))*100)/100;
     ST.share=Math.max(0.05,Math.min(0.40,iy(y)));
     $("h").value=ST.h;
     var a=ST.mode==="cash"?Math.round(value(ST.share,ST.h,ST.mult,ST.years,ST.area))
@@ -977,9 +975,9 @@ function drawOpts(){
 })();
 
 function updateTicks(){
-  var vals=[2.41,3.70,4.00,4.80,6.07],box=$("ticks"),html="";
+  var vals=[2,3,4,5,6],box=$("ticks"),html="";
   vals.forEach(function(v){
-    html+="<span style='left:"+((v-2.41)/(6.07-2.41)*100)+"%'>"+v.toFixed(2)+"</span>";
+    html+="<span style='left:"+((v-2)/(6-2)*100)+"%'>"+v.toFixed(0)+"</span>";
   });
   box.innerHTML=html;
 }
