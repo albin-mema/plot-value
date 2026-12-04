@@ -27,6 +27,5 @@ granted.
 ## Files
 
 - `index.html` — the calculator, single file, no dependencies, works offline.
-- `golem-plot.pdf` — two-page print version.
 
 Built by hand in HTML/SVG: no chart library, no build step.
