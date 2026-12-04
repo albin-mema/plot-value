@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Price the offer</title>
+<style>
+:root{
+  --paper:#fcfbf8; --ink:#17181a; --muted:#6f6b63; --faint:#9b968c;
+  --rule:#e3ded3; --teal:#1f5f5b; --teal2:#3d8a83; --soft:#e9f0ee;
+  --rust:#a8482c; --clay:#b5734f; --sand:#f4efe4; --stone:#c9c3b4;
+  --serif:"Charter","Bitstream Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter","Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;font-kerning:normal}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 70px}
+@media(max-width:640px){.wrap{padding:26px 16px 50px}}
+
+header{padding:30px 0 10px;max-width:720px}
+.kick{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--teal);font-weight:600;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(30px,3.6vw,40px);line-height:1.05;margin:0 0 8px;
+  font-weight:400;letter-spacing:-.022em}
+.stand{font-size:20px;line-height:1.45;color:#33332f;margin:0}
+.byline{margin-top:14px;font-family:var(--sans);font-size:12px;color:var(--muted);
+  border-top:1px solid var(--rule);padding-top:9px}
+
+p{margin:0 0 18px}
+b{font-weight:600}
+
+.bar{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);
+  padding:11px 0 9px;margin:20px 0 0}
+.brow{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.glabel{font-family:var(--sans);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);margin:10px 0 1px;padding-top:7px;border-top:1px dotted var(--rule)}
+.glabel:first-child{margin-top:0;padding-top:0;border-top:0}
+.pkg{display:none}
+.pkg.on{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0 2px;padding:8px 0 0;border-top:1px dotted var(--rule)}
+.goal{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--teal);margin:4px 0 0;min-height:2.8em}
+.bgrp{display:flex;flex-direction:column;gap:5px;min-width:0}
+.bgrp.grow{flex:1 1 240px}
+.bgrp.grow2{flex:1 1 280px}
+.bl{font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);font-weight:600}
+.bh{font-family:var(--sans);font-size:10px;line-height:1.35;color:var(--faint);margin-top:1px;
+  max-width:190px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+  background:#fff;width:fit-content}
+.seg button{border:0;border-right:1px solid var(--rule);background:#fff;color:#55524b;
+  font-family:var(--sans);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:#f4f1ea}
+.seg button.on{background:var(--teal);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.amrow{display:grid;grid-template-columns:1fr 74px;gap:12px;align-items:center}
+.amrow .v{text-align:right;font-family:var(--sans);font-size:15px;font-weight:600;
+  font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);margin:0;height:18px}
+input[type=range].fill{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;
+  background:linear-gradient(90deg,var(--teal) 0 var(--fill,50%),#e9e4d8 var(--fill,50%) 100%)}
+input[type=range].fill::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+  border-radius:50%;background:#1f5f5b;border:2px solid #fff;box-shadow:0 0 0 1px #1f5f5b}
+input[type=range].fill::-moz-range-thumb{width:13px;height:13px;border-radius:50%;
+  background:#1f5f5b;border:2px solid #fff}
+input[type=range].banded{-webkit-appearance:none;appearance:none;height:12px;background:transparent}
+input[type=range].banded::-webkit-slider-runnable-track{height:8px;border-radius:4px;
+  background:var(--track,#e9e4d8)}
+input[type=range].banded::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+  border-radius:50%;background:#1f5f5b;border:2px solid #fff;box-shadow:0 0 0 1px #1f5f5b;
+  margin-top:-4.5px}
+input[type=range].banded::-moz-range-track{height:8px;border-radius:4px;background:#e9e4d8}
+input[type=range].banded::-moz-range-thumb{width:13px;height:13px;border-radius:50%;
+  background:#1f5f5b;border:2px solid #fff}
+.effv{font-family:var(--sans);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  padding:4px 0}
+.hrow,.yrow{display:grid;grid-template-columns:1fr 68px;gap:10px;align-items:center}
+.hrow .v,.yrow .v{font-family:var(--sans);font-size:14px;font-weight:600;text-align:right;
+  font-variant-numeric:tabular-nums}
+.ticks{position:relative;height:11px;margin-top:1px}
+.ticks span{position:absolute;transform:translateX(-50%);font-family:var(--sans);
+  font-size:8.5px;line-height:1.15;color:var(--faint);white-space:nowrap;text-align:center}
+.ticks i{font-style:normal;color:#b9b3a6}
+.sl{position:relative}
+.sl svg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);width:100%;
+  height:16px;pointer-events:none}
+.sl input[type=range]{-webkit-appearance:none;appearance:none;position:relative;
+  background:transparent;height:16px;margin:0}
+.sl input[type=range]::-webkit-slider-runnable-track{height:16px;background:transparent}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+  border-radius:50%;background:#1f5f5b;border:2px solid #fff;box-shadow:0 0 0 1px #1f5f5b;
+  margin-top:.5px}
+.sl input[type=range]::-moz-range-track{height:16px;background:transparent}
+.sl input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;
+  background:#1f5f5b;border:2px solid #fff}
+
+/* verdict */
+.vd{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+@media(max-width:900px){.vd{grid-template-columns:1fr 1fr}}
+.vdc{padding:13px 13px 11px 0}
+.vdc+.vdc{border-left:1px solid var(--rule);padding-left:14px}
+.vdc .l{font-family:var(--sans);font-size:9px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--muted)}
+.vdc .n{font-family:var(--sans);font-size:24px;font-weight:600;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.1}
+.vdc .n.bad{color:var(--rust)}
+.vdc .n.ok{color:var(--teal)}
+.wf{width:46px;height:46px;display:block;margin:7px 0 3px}
+.vdc .s{font-family:var(--sans);font-size:10.5px;color:var(--faint);margin-top:2px;min-height:2.6em}
+.counsel{font-family:var(--serif);font-size:19px;line-height:1.4;margin:11px 0 2px;max-width:960px;min-height:3.9em}
+.counsel b{color:var(--teal)}
+.mind{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--muted);margin:2px 0 0;min-height:3em}
+
+.rows{margin-top:15px}
+.row{display:flex;gap:15px;margin-bottom:15px;align-items:flex-start}
+.row .panel{flex:1 1 0;min-width:0}
+@media(max-width:880px){.row{display:block}.row .panel{margin-bottom:13px}}
+.panel{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:11px 13px 9px}
+.plabel{display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;font-weight:600}
+.plabel em{font-style:normal;color:var(--faint);letter-spacing:.03em;text-transform:none;
+  font-size:10px;font-weight:400}
+svg{width:100%;height:auto;display:block;overflow:visible}
+#opts{margin:0 0 14px;max-width:1040px}
+#surf{cursor:grab;touch-action:none}
+#surf.drag{cursor:grabbing}
+.axrow{display:flex;gap:5px;align-items:center;font-style:normal;text-transform:none;
+  letter-spacing:0;font-weight:400;color:var(--faint);font-size:10px}
+.axrow select{font-family:var(--sans);font-size:10.5px;padding:2px 4px;border:1px solid var(--rule);
+  background:#fff;border-radius:2px;color:var(--ink);text-transform:none}
+.mini{font-family:var(--sans);font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px}
+.mini b{color:var(--ink)}
+
+.axis{font-family:var(--sans);font-size:10px;fill:var(--muted)}
+.axis-s{font-family:var(--sans);font-size:9px;fill:var(--faint)}
+.lab{font-family:var(--sans);font-size:11px;fill:var(--ink)}
+.num{font-family:var(--sans);font-size:10.5px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.num-b{font-family:var(--sans);font-size:10.5px;fill:var(--ink);font-weight:700;
+  font-variant-numeric:tabular-nums}
+
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:11px}
+th{text-align:right;font-weight:600;font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--ink);padding:0 5px 4px}
+th:first-child{text-align:left}
+td{text-align:right;padding:4px 5px;border-bottom:1px solid var(--rule);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{text-align:left;font-weight:600}
+tr.hi td{background:#f3f7f6}
+tr.hi td:first-child{color:var(--teal)}
+tr.imp td{color:var(--faint)}
+tr.imp td:first-child{text-decoration:line-through}
+
+footer{margin-top:24px;font-family:var(--sans);font-size:11px;line-height:1.6;
+  color:var(--muted);border-top:1px solid var(--rule);padding-top:11px;max-width:960px}
+footer b{color:var(--ink)}
+footer ol{padding-left:16px;margin:6px 0 0}
+
+.optlist{display:none}
+.orow{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--rule);
+  font-family:var(--sans);font-size:13px}
+.orow .on{flex:1;color:var(--muted)}
+.orow b{font-variant-numeric:tabular-nums}
+.odot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+
+@media screen and (max-width:760px){
+  .wrap{padding:20px 14px 46px}
+  .kick{margin-bottom:6px}
+  #opts{display:none}
+  .optlist{display:block;margin:0 0 14px}
+  .vd{grid-template-columns:1fr 1fr}
+  .vdc{padding:11px 10px 9px 0}
+  .vdc .n{font-size:22px}
+  .counsel{font-size:16px;line-height:1.4;min-height:0}
+  .mind,.goal{font-size:11.5px;min-height:0}
+  .bar{padding:8px 0 6px}
+  .brow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+  .bgrp.grow,.bgrp.grow2{grid-column:span 2}
+  .glabel{margin-top:8px}
+  .bh{font-size:9px;max-width:none}
+  .seg button{padding:9px 10px;font-size:12.5px}
+  input[type=range]{height:26px}
+  input[type=range].fill{height:10px}
+  input[type=range].fill::-webkit-slider-thumb{width:20px;height:20px;margin-top:-5px}
+  .panel{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 8px}
+  #surf{min-width:700px}
+  .panel table{min-width:440px}
+  .swipe{display:block!important;float:right;font-family:var(--sans);font-size:10px;
+    color:var(--faint);margin-top:-14px}
+  .plabel{position:sticky;left:0}
+}
+@media print{
+  @page{size:A4;margin:10mm 0}
+  body{font-size:8.6pt;line-height:1.4}
+  .wrap{max-width:none;padding:0 10mm}
+  header{padding:0 0 4px}
+  h1{font-size:25pt}
+  .stand{font-size:10.5pt}
+  .bar{margin-top:6px;padding:3px 0}
+  .brow+.brow{margin-top:5px;padding-top:4px}
+  .bh{font-size:6pt;line-height:1.2;max-width:160px}
+  .bl{font-size:7.6pt}
+  .vd{grid-template-columns:repeat(3,1fr)}
+  .vd .n{font-size:14pt}
+  .vdc{padding:7px 8px 6px 0}
+  .vdc+.vdc{padding-left:9px}
+  .counsel{font-size:10.5pt;margin:6px 0 2px}
+  .mind{font-size:7.4pt}
+  .rows{margin-top:6px}
+  .row{display:table;width:100%;table-layout:fixed;border-spacing:5px 0;margin-bottom:5px}
+  .row .panel{display:table-cell;width:50%;vertical-align:top;padding:5px 7px;break-inside:avoid}
+  .plabel{margin-bottom:3px}
+  .mini{font-size:7pt;margin-top:2px}
+  footer{break-inside:avoid;font-size:6.9pt;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+
+<div class="kick">Golem · December 2026</div>
+
+<svg id="opts" viewBox="0 0 1040 100" role="img" aria-label="Your options on one scale"></svg>
+<div class="optlist" id="optlist"></div>
+
+<div class="vd">
+  <div class="vdc"><div class="l">You would own</div><div class="n" id="v2">21%</div>
+    <svg class="wf" id="waffle" viewBox="0 0 100 100" role="img" aria-label="Share of the building"></svg>
+    <div class="s" id="v2s">of the flats built</div></div>
+  <div class="vdc"><div class="l">Floors</div><div class="n" id="v5">8</div>
+    <div class="s" id="v5s">at 50% footprint</div></div>
+  <div class="vdc"><div class="l">Verdict</div><div class="n bad" id="v4">Undersell</div>
+    <div class="s" id="v4s">the rest stays with the building</div></div>
+</div>
+
+<p class="counsel" id="counsel">—</p>
+<p class="mind" id="mind">—</p>
+<p class="goal" id="goal">—</p>
+
+
+<div class="bar">
+  <div class="glabel">The deal</div>
+  <div class="brow">
+    <div class="bgrp"><span class="bl">The offer is</span>
+      <div class="seg" id="mode">
+        <button data-v="cash" class="on">Cash</button>
+        <button data-v="share">Share %</button>
+        <button data-v="m2">Flats m²</button>
+      </div>
+      <span class="bh">What is on the table</span>
+    </div>
+    <div class="bgrp grow" id="amtgrp"><span class="bl" id="amtlabel">Cash amount</span>
+      <div class="amrow">
+        <input type="range" id="amt" class="banded" min="100000" max="3000000" step="5000" value="650000">
+        <span class="v" id="amtv">€650k</span>
+      </div>
+      <span class="bh">The number itself · the track splits at the fair value</span>
+    </div>
+  </div>
+
+
+
+  <div class="glabel">The building</div>
+  <div class="brow">
+    <div class="bgrp"><span class="bl">Land</span>
+      <div class="hrow"><input type="range" class="fill" id="land" min="500" max="2000" step="100" value="1000">
+        <span class="v" id="landv">1,000 m²</span></div>
+      <span class="bh">500 m² has papers; the rest is informal</span>
+    </div>
+    <div class="bgrp grow2"><span class="bl">Buildable height</span>
+      <div class="hrow">
+        <input type="range" class="fill" id="h" min="2.41" max="6.07" step="0.01" value="4.00">
+        <span class="v" id="hv">4.00</span>
+      </div>
+      <div class="ticks" id="ticks"></div>
+      <span class="bh">4.0 means 4,000 m² of flats on 1,000 m² of land</span>
+    </div>
+    <div class="bgrp"><span class="bl">Footprint</span>
+      <div class="hrow"><input type="range" class="fill" id="covs" min="30" max="70" step="5" value="50">
+        <span class="v" id="covv">50%</span></div>
+      <span class="bh">How much of the plot the building covers</span>
+    </div>
+    <div class="bgrp"><span class="bl">Flats</span>
+      <div class="hrow"><input type="range" class="fill" id="units" min="0.8" max="1.2" step="0.01" value="1">
+        <span class="v" id="unitsv">0%</span></div>
+      <span class="bh">±20% on the price per m² · left is the ground floor at the back</span>
+    </div>
+  </div>
+
+  <div class="glabel">The assumptions</div>
+  <div class="brow">
+    <div class="bgrp"><span class="bl">Handover in</span>
+      <div class="yrow"><input type="range" class="fill" id="yrs" min="1" max="6" step="1" value="3">
+        <span class="v" id="yrv">3</span></div>
+      <span class="bh" id="yrsbh">Years until the keys; waiting costs 5% a year</span>
+    </div>
+    <div class="bgrp grow"><span class="bl">Flat price (€/m²)</span>
+      <div class="amrow"><input type="range" class="fill" id="price" min="900" max="1550" step="10" value="1300">
+        <span class="v" id="pricev">€1,300</span></div>
+      <span class="bh">12 projects with lists: €996–€1,550, median €1,222</span>
+    </div>
+    <div class="bgrp grow"><span class="bl">Target to solve for</span>
+      <div class="amrow"><input type="range" class="fill" id="target" min="100000" max="3000000" step="5000" value="1000000">
+        <span class="v" id="targetv">€1m</span></div>
+      <span class="bh">The bold line on the surface: every deal that pays this</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="rows">
+
+  <div class="row">
+    <section class="panel">
+      <div class="plabel"><span>The whole surface</span><em>drag the dot · every price on it</em></div>
+      <svg id="surf" viewBox="0 0 1040 420" role="img" aria-label="Value surface"></svg>
+      <div class="swipe" style="display:none">swipe →</div>
+      <div class="mini">Every share and every height, priced today. Darker is more money; the dot
+      is your offer — drag it and the offer follows.</div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="panel">
+      <div class="plabel"><span>Height and footprint</span><em>what the building looks like</em></div>
+      <svg id="flr" viewBox="0 0 500 235" role="img" aria-label="Floors by height and footprint"></svg>
+      <div class="mini" id="flrnote">—</div>
+    </section>
+
+    <section class="panel">
+      <div class="plabel"><span>Where the offer sits</span><em>one ridge per height</em></div>
+      <svg id="ecdf" viewBox="0 0 500 330" role="img" aria-label="ECDF of fair value"></svg>
+      <div class="mini" id="ecdfnote">—</div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="panel">
+      <div class="plabel"><span>What moves the fair value</span><em>one factor at a time</em></div>
+      <svg id="tor" viewBox="0 0 500 250" role="img" aria-label="Tornado"></svg>
+      <div class="mini" id="tornote">—</div>
+    </section>
+
+    <section class="panel">
+      <div class="plabel"><span>Value by any two</span><em class="axrow">
+        <select id="ax1"></select><span>×</span><select id="ay"></select>
+      </em></div>
+      <svg id="grid2" viewBox="0 0 500 330" role="img" aria-label="Value across two variables"></svg>
+      <div class="mini" id="gridnote">—</div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="panel">
+      <div class="plabel"><span>From gross to today</span><em id="sanksub">your side of the deal</em></div>
+      <svg id="sankey" viewBox="0 0 1040 300" role="img" aria-label="Money flow of the assembly"></svg>
+      <div class="mini" id="sankeynote">—</div>
+    </section>
+  </div>
+
+</div>
+
+<footer>
+  <b>Model.</b> Value = share × height × land × flat price, less 3% agent, 15% tax over a
+  €155,000 basis, discounted 5% a year with no price growth. Unit spread ±20%. The flat price is
+  the one figure to move if you think the market is asking more than it pays.
+  <ol>
+    <li>Flat price: 354 Kryemëdhenj listings median €1,300/m²; the 12 projects with published lists median €1,222. Both are asking prices.</li>
+    <li>Heights: four council decisions on this street, 2.41 to 6.07. Floors = intensity ÷ footprint.</li>
+    <li>Share norms: Albania ~30%; Greece 30–50% (Piraeus 35–50, prime Athens up to 50); Turkey 30–60%, Istanbul often 50–60%.</li>
+    <li>Tax: 15% on the gain; the 5% revaluation window closes 31 December 2026.</li>
+  </ol>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var BASIS=155000, DISC=Math.pow(1.05,3), HEIGHTS=[2.41,3.70,4.80,6.07];
+
+var ST={mode:"cash",amount:650000,area:1000,h:4.00,mult:1,years:3,share:0.17,cov:0.5,price:1300,target:1000000};
+
+function net(m2,p,years){
+  var g=m2*p, after=g*0.97, tax=0.15*Math.max(0,after-BASIS);
+  return (after-tax)/Math.pow(1.05,years);
+}
+function effPrice(){return ST.price;}
+function value(share,h,mult,years,area){
+  return net(share*area*h,effPrice()*(mult||1),years);
+}
+function valueAt(share,h,mult,years,area,price){
+  return net(share*area*h,price*(mult||1),years);
+}
+function cashToShare(cash,h,mult,years,area){
+  var disc=Math.pow(1.05,years), thr=BASIS/disc;
+  var g=cash>thr?(cash*disc-0.15*BASIS)/0.8245:cash*disc/0.97;
+  return g/(area*h*effPrice()*(mult||1));
+}
+function floorsOf(h,cov){ return h/cov; }
+function shareFor(target,h){
+  var per=value(1,h,ST.mult,ST.years,ST.area);
+  return per>0?target/per:0;
+}
+function heightFor(target,s){
+  var lo=2.41,hi=6.07;
+  if(value(s,hi,ST.mult,ST.years,ST.area)<target)return null;
+  for(var k=0;k<30;k++){var m=(lo+hi)/2;if(value(s,m,ST.mult,ST.years,ST.area)<target)lo=m;else hi=m;}
+  return (lo+hi)/2;
+}
+function eurk(n){
+  var a=Math.abs(n),sign=n<0?"−€":"€";
+  if(a>=1000000){var m=a/1000000;return sign+(m%1?m.toFixed(2).replace(/0$/,""):m)+"m";}
+  var v=Math.round(a/1000);return sign+(v?v+"k":"0");
+}
+function eur(n){return "€"+Math.round(n).toLocaleString("en-GB")}
+
+/* ---------- controls ---------- */
+function seg(id,cb){
+  var box=$(id);
+  box.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b)return;
+    Array.prototype.forEach.call(box.children,function(c){c.classList.toggle("on",c===b);});
+    cb(b.getAttribute("data-v"));
+  });
+}
+function setAmountFromShare(){
+  var a=ST.mode==="cash"?Math.round(value(ST.share,ST.h,ST.mult,ST.years,ST.area))
+       :ST.mode==="share"?+(ST.share*100).toFixed(1)
+       :Math.round(ST.share*ST.area*ST.h);
+  $("amt").value=a; ST.amount=a;
+}
+function syncRange(){
+  var el=$("amt");
+  if(ST.mode==="share"){el.min=5;el.max=50;el.step=0.5;}
+  else if(ST.mode==="m2"){
+    el.min=5;el.max=Math.max(10,Math.round(ST.area*ST.h));el.step=5;
+    if(+el.value>+el.max)el.value=el.max;
+  } else {
+    var whole=value(1,ST.h,ST.mult,ST.years,ST.area);
+    el.min=10000;el.max=Math.max(20000,Math.round(whole/5000)*5000);el.step=5000;
+    if(+el.value>+el.max)el.value=el.max;
+  }
+}
+function paintFill(){
+  ["land","h","covs","units","yrs","price","target"].forEach(function(id){
+    var el=$(id); if(!el)return;
+    var pct=(+el.value-+el.min)/(+el.max-+el.min)*100;
+    el.style.setProperty("--fill",pct.toFixed(1)+"%");
+  });
+}
+function paintTrack(){
+  var el=$("amt"), mn=+el.min, mx=+el.max, track;
+  if(ST.mode==="share"){
+    var a=(20-mn)/(mx-mn)*100, b=(30-mn)/(mx-mn)*100;
+    track="linear-gradient(90deg,#e7d6cf 0%,"+"#e7d6cf "+a+"%,#efe8d6 "+a+"%,#efe8d6 "+b+
+          "%,#cfe0dd "+b+"%,#cfe0dd 100%)";
+  } else {
+    var fair=ST.mode==="cash"?value(0.30,ST.h,ST.mult,ST.years,ST.area):0.30*ST.area*ST.h;
+    var q=Math.max(3,Math.min(97,(fair-mn)/(mx-mn)*100));
+    track="linear-gradient(90deg,#e7d6cf 0%,#e7d6cf "+q+"%,#cfe0dd "+q+"%,#cfe0dd 100%)";
+  }
+  el.style.setProperty("--track",track);
+}
+function readAmount(){
+  syncRange();
+  var a=+$("amt").value, raw;
+  if(ST.mode==="cash"){ST.amount=a;raw=cashToShare(a,ST.h,ST.mult,ST.years,ST.area);}
+  else if(ST.mode==="share"){ST.amount=a;raw=a/100;}
+  else {ST.amount=a;raw=a/(ST.area*ST.h);}
+  ST.over=raw>1;
+  ST.share=Math.max(0.005,Math.min(1,raw));
+}
+
+seg("mode",function(v){
+  ST.mode=v;
+  if(v==="cash"){$("amt").min=100000;$("amt").max=3000000;$("amt").step=5000;$("amtlabel").textContent="Cash amount";}
+  if(v==="share"){$("amt").min=5;$("amt").max=50;$("amt").step=0.5;$("amtlabel").textContent="Share of the built area";}
+  if(v==="m2"){$("amt").min=50;$("amt").max=3000;$("amt").step=5;$("amtlabel").textContent="Square metres of flats";}
+  setAmountFromShare(); readAmount(); render();
+});
+$("land").addEventListener("input",function(){ST.area=+this.value;$("landv").textContent=ST.area.toLocaleString("en-GB")+" m²";readAmount();buildSurface();render();});
+$("covs").addEventListener("input",function(){ST.cov=+this.value/100;$("covv").textContent=this.value+"%";render();});
+$("units").addEventListener("input",function(){ST.mult=+this.value;$("unitsv").textContent=(ST.mult>=1?"+":"")+Math.round((ST.mult-1)*100)+"%";readAmount();buildSurface();render();});
+
+$("h").addEventListener("input",function(){ST.h=+this.value;readAmount();render();});
+$("amt").addEventListener("input",function(){readAmount();render();});
+$("yrs").addEventListener("input",function(){ST.years=+this.value;$("yrv").textContent=ST.years;readAmount();buildSurface();render();});
+$("price").addEventListener("input",function(){ST.price=+this.value;$("pricev").textContent=eur(ST.price);readAmount();buildSurface();render();});
+$("target").addEventListener("input",function(){ST.target=+this.value;$("targetv").textContent=eurk(ST.target);buildSurface();render();});
+
+/* ---------- surface ---------- */
+var SU={x0:70,x1:940,y0:30,y1:352};
+var DX=2.3,DXE=6.2,DY=0.05,DYE=0.50;
+function sx(I){return SU.x0+(I-DX)/(DXE-DX)*(SU.x1-SU.x0)}
+function sy(s){return SU.y1-(s-DY)/(DYE-DY)*(SU.y1-SU.y0)}
+function ix(x){return DX+(x-SU.x0)/(SU.x1-SU.x0)*(DXE-DX)}
+function iy(y){return DY+(SU.y1-y)/(SU.y1-SU.y0)*(DYE-DY)}
+function col(v,lo,hi){
+  var t=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));
+  var st=[[247,243,233],[176,206,201],[31,95,91]],k=t*2,i=Math.min(1,Math.floor(k)),f=k-i;
+  var a=st[i],b=st[i+1];
+  return "rgb("+Math.round(a[0]+(b[0]-a[0])*f)+","+Math.round(a[1]+(b[1]-a[1])*f)+","+
+    Math.round(a[2]+(b[2]-a[2])*f)+")";
+}
+function levelAt(L,I){
+  if(value(DYE,I,ST.mult,ST.years,ST.area)<L||value(DY,I,ST.mult,ST.years,ST.area)>L)return null;
+  var lo=DY*100,hi=DYE*100;
+  for(var k=0;k<30;k++){var m=(lo+hi)/2;if(value(m/100,I,ST.mult,ST.years,ST.area)<L)lo=m;else hi=m;}
+  return (lo+hi)/200;
+}
+function buildSurface(){
+  var nx=150,ny=76,s="",lo=1e12,hi=0,g=[];
+  for(var j=0;j<ny;j++)for(var i=0;i<nx;i++){
+    var I=DX+(DXE-DX)*(i+0.5)/nx, sh=DY+(DYE-DY)*(j+0.5)/ny;
+    var v=value(sh,I,ST.mult,ST.years,ST.area); g.push(v); if(v<lo)lo=v; if(v>hi)hi=v;
+  }
+  var k=0;
+  for(j=0;j<ny;j++)for(i=0;i<nx;i++){
+    var I2=DX+(DXE-DX)*(i+0.5)/nx, sh2=DY+(DYE-DY)*(j+0.5)/ny;
+    var x=sx(I2)-(SU.x1-SU.x0)/nx/2, y=sy(sh2+(DYE-DY)/ny/2);
+    s+="<rect x='"+x.toFixed(1)+"' y='"+y.toFixed(1)+"' width='"+((SU.x1-SU.x0)/nx+0.7).toFixed(1)+
+       "' height='"+((SU.y1-SU.y0)/ny+0.7).toFixed(1)+"' fill='"+col(g[k++],lo,hi)+"'/>";
+  }
+  var step=Math.max(250000,Math.round((hi-lo)/5/250000)*250000);
+  for(var L=step;L<hi;L+=step){
+    var pts=[];
+    for(var q=0;q<=100;q++){
+      var I3=DX+(DXE-DX)*q/100, sh3=levelAt(L,I3);
+      if(sh3!==null)pts.push([sx(I3).toFixed(1),sy(sh3).toFixed(1)]);
+    }
+    if(pts.length>1)
+      s+="<path d='M"+pts.map(function(p){return p[0]+","+p[1]}).join("L")+
+         "' fill='none' stroke='#fff' stroke-width='1.3' opacity='.9'/>";
+    var e=levelAt(L,6.07);
+    if(e!==null)s+="<text x='"+(SU.x1+7)+"' y='"+(sy(e)+4)+"' class='num-b'>"+eurk(L)+"</text>";
+  }
+  s+="<rect x='"+SU.x0+"' y='"+SU.y0+"' width='"+(SU.x1-SU.x0)+"' height='"+(SU.y1-SU.y0)+
+     "' fill='none' stroke='#dcd6ca'/>";
+  for(var t=2.4;t<=6.01;t+=0.4){
+    s+="<line x1='"+sx(t)+"' y1='"+SU.y1+"' x2='"+sx(t)+"' y2='"+(SU.y1+5)+"' stroke='#b9b3a6'/>";
+    s+="<text x='"+sx(t)+"' y='"+(SU.y1+18)+"' class='axis' text-anchor='middle'>"+t.toFixed(1)+"</text>";
+  }
+  [2.41,3.70,4.80,6.07].forEach(function(t){
+    s+="<line x1='"+sx(t)+"' y1='"+SU.y1+"' x2='"+sx(t)+"' y2='"+(SU.y1+9)+"' stroke='#1f5f5b' stroke-width='1.5'/>";
+  });
+  [5,10,15,20,25,30,35,40,45,50].forEach(function(t){
+    s+="<line x1='"+(SU.x0-4)+"' y1='"+sy(t/100)+"' x2='"+SU.x0+"' y2='"+sy(t/100)+"' stroke='#b9b3a6'/>";
+    s+="<text x='"+(SU.x0-8)+"' y='"+(sy(t/100)+4)+"' class='axis' text-anchor='end'>"+t+"%</text>";
+  });
+  s+="<text x='"+SU.x1+"' y='"+(SU.y1+32)+"' class='axis' text-anchor='end'>height granted →</text>";
+  var tpts=[];
+  for(var tq=0;tq<=100;tq++){
+    var tI=DX+(DXE-DX)*tq/100, tsh=levelAt(ST.target,tI);
+    if(tsh!==null)tpts.push([sx(tI).toFixed(1),sy(tsh).toFixed(1)]);
+  }
+  if(tpts.length>1){
+    s+="<path d='M"+tpts.map(function(p){return p[0]+","+p[1]}).join("L")+
+       "' fill='none' stroke='#b5734f' stroke-width='2.6' opacity='.95'/>";
+    var te=levelAt(ST.target,6.07);
+    if(te!==null)s+="<text x='"+(SU.x1+7)+"' y='"+(sy(te)+16)+"' class='axis-s' style='fill:#b5734f'>target</text>";
+  }
+  s+="<text x='"+SU.x0+"' y='"+(SU.y0-10)+"' class='axis'>share of the building</text>";
+
+  s+="<g id='mk'></g>";
+  $("surf").innerHTML=s;
+}
+function updateMarker(){
+  var clipped=ST.share>DYE||ST.share<DY;
+  var sh=Math.max(DY,Math.min(DYE,ST.share));
+  var x=sx(ST.h),y=sy(sh);
+  $("mk").innerHTML=
+    (clipped?"<text x='"+(x+10)+"' y='"+(y+(ST.share>DYE?16:-8))+"' class='num-b' style='fill:#a8482c'>"+
+      (ST.share>DYE?"above 40%":"below 5%")+"</text>":"")+
+    "<line x1='"+x+"' y1='"+SU.y0+"' x2='"+x+"' y2='"+SU.y1+"' stroke='#fff' stroke-dasharray='3 3'/>"+
+    "<line x1='"+SU.x0+"' y1='"+y+"' x2='"+x+"' y2='"+y+"' stroke='#fff' stroke-dasharray='3 3'/>"+
+    "<circle cx='"+x+"' cy='"+y+"' r='8' fill='none' stroke='#fff' stroke-width='2.5'/>"+
+    "<circle cx='"+x+"' cy='"+y+"' r='3.2' fill='#17181a'/>"+
+    "<text x='"+(x+11)+"' y='"+(y-8)+"' class='num-b'>your offer</text>";
+}
+
+/* ---------- floors heatmap ---------- */
+function drawFloors(){
+  var hs=[2.41,3.70,4.00,4.80,6.07], cs=[0.3,0.4,0.5,0.6,0.7];
+  var L=44,R=470,T=16,B=190;
+  var cw=(R-L)/hs.length, ch=(B-T)/cs.length;
+  var s="";
+  hs.forEach(function(h,i){ s+="<text x='"+(L+cw*(i+0.5))+"' y='"+(B+14)+"' class='axis' text-anchor='middle'>"+h.toFixed(1)+"</text>"; });
+  cs.forEach(function(c,j){
+    s+="<text x='"+(L-6)+"' y='"+(T+ch*(j+0.5)+4)+"' class='axis' text-anchor='end'>"+(c*100)+"%</text>";
+  });
+  s+="<text x='"+(L+R)/2+"' y='"+(B+30)+"' class='axis' text-anchor='middle'>intensity →</text>";
+  for(var j=0;j<cs.length;j++)for(var i=0;i<hs.length;i++){
+    var f=hs[i]/cs[j];
+    var t=Math.max(0,Math.min(1,(f-4)/(18-4)));
+    var bg="rgba(31,95,91,"+(0.05+t*0.30).toFixed(2)+")";
+    var x=L+i*cw, y=T+j*ch;
+    s+="<rect x='"+(x+1)+"' y='"+(y+1)+"' width='"+(cw-2)+"' height='"+(ch-2)+"' fill='"+bg+"'/>";
+    s+="<text x='"+(x+cw/2)+"' y='"+(y+ch/2+4)+"' class='num-b' text-anchor='middle' style='"+
+       (f>11?"fill:#a8482c":"")+"'>"+Math.round(f)+"</text>";
+  }
+  var ci=0,best=9; hs.forEach(function(v,i){if(Math.abs(v-ST.h)<best){best=Math.abs(v-ST.h);ci=i;}});
+  var cj=0,bc=9; cs.forEach(function(v,i){if(Math.abs(v-ST.cov)<bc){bc=Math.abs(v-ST.cov);cj=i;}});
+  if(ci>=0&&cj>=0)
+    s+="<rect x='"+(L+ci*cw+1)+"' y='"+(T+cj*ch+1)+"' width='"+(cw-2)+"' height='"+(ch-2)+
+       "' fill='none' stroke='#17181a' stroke-width='2'/>";
+  s+="<text x='"+(L)+"' y='"+(T-4)+"' class='axis-s'>floors · rust = above the 11 granted here</text>";
+  $("flr").innerHTML=s;
+  var f=floorsOf(ST.h,ST.cov);
+  $("flrnote").innerHTML="<b>"+Math.round(f)+" floors</b> at intensity "+ST.h.toFixed(2)+" on "+
+    (ST.cov*100)+"% of the plot"+(f>11?" — above what the council has granted here":"")+".";
+}
+
+/* ---------- ECDF ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function gauss(rnd){rnd=rnd||Math.random;var u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();
+  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function drawECDF(){
+  var HS=[2.41,3.70,4.00,4.80,6.07];
+  var W=500,H=330,pl=44,pr=10,pt=12,pb=24;
+  var n=2500,rnd=mulberry32(4242),series=[],maxv=0;
+  HS.forEach(function(hh){
+    var vals=[];
+    for(var i=0;i<n;i++){
+      var sh=Math.max(0.05,Math.min(0.55,0.30+0.06*gauss(rnd)));
+      var u=0.80+rnd()*0.40;
+      var p=effPrice()*(1+0.10*gauss(rnd));
+      vals.push(net(sh*ST.area*hh,p*u,ST.years));
+    }
+    vals.sort(function(a,b){return a-b});
+    maxv=Math.max(maxv,vals[Math.floor(n*0.99)]);
+    series.push({h:hh,vals:vals});
+  });
+  var off=value(ST.share,ST.h,ST.mult,ST.years,ST.area);
+  maxv=Math.max(maxv,off)*1.06;
+  var X=function(v){return pl+v/maxv*(W-pl-pr)};
+  var rowH=(H-pt-pb)/HS.length;
+  var s="";
+  s+="<line x1='"+pl+"' y1='"+(H-pb)+"' x2='"+(W-pr)+"' y2='"+(H-pb)+"' stroke='#dcd6ca'/>";
+  series.forEach(function(se,k){
+    var base=pt+rowH*(k+1),bins=36,counts=new Array(bins).fill(0);
+    se.vals.forEach(function(v){var i=Math.floor(v/maxv*bins);if(i>=0&&i<bins)counts[i]++;});
+    var mx=Math.max.apply(null,counts),d="M"+pl+","+base,pts=[];
+    for(var i=0;i<bins;i++){
+      var x0=pl+(i/bins)*(W-pl-pr),hgt=(counts[i]/mx)*rowH*0.82;
+      pts.push([x0,base-hgt]);
+    }
+    pts.forEach(function(p){d+="L"+p[0].toFixed(1)+","+p[1].toFixed(1)});
+    d+="L"+(W-pr)+","+base+"Z";
+    var cur=Math.abs(se.h-ST.h)<0.005;
+    s+="<path d='"+d+"' fill='#1f5f5b' opacity='"+(cur?".55":".20")+"' stroke='#1f5f5b'"+
+       " stroke-width='"+(cur?"1.2":".6")+"'/>";
+    s+="<text x='"+(pl-6)+"' y='"+(base-3)+"' class='axis' text-anchor='end'>"+se.h.toFixed(1)+"</text>";
+    var med=se.vals[Math.floor(n/2)];
+    s+="<text x='"+(X(med)+3)+"' y='"+(base-3)+"' class='num'>"+eurk(med)+"</text>";
+  });
+  s+="<line x1='"+X(off)+"' y1='"+pt+"' x2='"+X(off)+"' y2='"+(H-pb)+"' stroke='#a8482c' stroke-width='1.8'/>";
+  s+="<text x='"+(X(off)+5)+"' y='"+(pt+8)+"' class='num-b' style='fill:#a8482c'>offer</text>";
+  for(var t=0;t<=maxv+1;t+=maxv/4)
+    s+="<text x='"+X(t)+"' y='"+(H-pb+14)+"' class='axis' text-anchor='middle'>"+eurk(t)+"</text>";
+  $("ecdf").innerHTML=s;
+  var at=series.filter(function(x){return Math.abs(x.h-ST.h)<0.005;})[0]||series[2];
+  var below=at.vals.filter(function(v){return v<off;}).length/n;
+  $("ecdfnote").innerHTML="At height <b>"+at.h.toFixed(2)+"</b> the offer clears <b>"+
+    Math.round(below*100)+"%</b> of outcomes. Each ridge is one permitted height; the numbers are medians.";
+}
+
+/* ---------- tornado ---------- */
+function drawTornado(){
+  var P=effPrice();
+  function f(kind,v){
+    if(kind==="h")   return valueAt(0.30,v,ST.mult,ST.years,ST.area,P);
+    if(kind==="s")   return valueAt(v,ST.h,ST.mult,ST.years,ST.area,P);
+    if(kind==="u")   return valueAt(0.30,ST.h,v,ST.years,ST.area,P);
+    if(kind==="p")   return valueAt(0.30,ST.h,ST.mult,ST.years,ST.area,v);
+    return valueAt(0.30,ST.h,ST.mult,v,ST.area,P);
+  }
+  var rows=[
+    ["Height",  f("h",2.41), f("h",6.07), f("h",2.41), f("h",6.07)],
+    ["Share",   f("s",0.223),f("s",0.377),f("s",0.20), f("s",0.40)],
+    ["Flats",   f("u",0.84), f("u",1.16), f("u",0.80), f("u",1.20)],
+    ["Price",   f("p",P*0.872),f("p",P*1.128),f("p",P*0.85),f("p",P*1.15)],
+    ["Years",   f("y",5),    f("y",2),    f("y",6),    f("y",1)]
+  ].map(function(r){return [r[0],Math.min(r[1],r[2]),Math.max(r[1],r[2]),
+                                   Math.min(r[3],r[4]),Math.max(r[3],r[4])];});
+  rows.sort(function(a,b){return (b[2]-b[1])-(a[2]-a[1]);});
+  var lo=Math.min.apply(null,rows.map(function(r){return r[3];}));
+  var hi=Math.max.apply(null,rows.map(function(r){return r[4];}));
+  var pad=(hi-lo)*0.10; lo-=pad; hi+=pad;
+  var L=74,R=430,T=8,rowH=32;
+  var X=function(v){return L+(v-lo)/(hi-lo)*(R-L)};
+  var s="";
+  var base=value(0.30,ST.h,ST.mult,ST.years,ST.area);
+  s+="<line x1='"+X(base)+"' y1='"+(T-4)+"' x2='"+X(base)+"' y2='"+(T+rows.length*rowH)+"' stroke='#1f5f5b' stroke-dasharray='3 3'/>";
+  rows.forEach(function(r,i){
+    var y=T+i*rowH;
+    s+="<text x='"+(L-8)+"' y='"+(y+15)+"' class='lab' text-anchor='end'>"+r[0]+"</text>";
+    s+="<line x1='"+X(r[3])+"' y1='"+(y+10)+"' x2='"+X(r[4])+"' y2='"+(y+10)+"' stroke='#cfe0dd' stroke-width='2'/>";
+    s+="<line x1='"+X(r[1])+"' y1='"+(y+10)+"' x2='"+X(r[2])+"' y2='"+(y+10)+"' stroke='#1f5f5b' stroke-width='9' opacity='.75'/>";
+    s+="<circle cx='"+X(r[1])+"' cy='"+(y+10)+"' r='3' fill='#1f5f5b'/>";
+    s+="<circle cx='"+X(r[2])+"' cy='"+(y+10)+"' r='3' fill='#1f5f5b'/>";
+    s+="<text x='"+(X(r[1])-5)+"' y='"+(y+3)+"' class='num' text-anchor='end'>"+eurk(r[1])+"</text>";
+    s+="<text x='"+(X(r[2])+5)+"' y='"+(y+3)+"' class='num'>"+eurk(r[2])+"</text>";
+  });
+  $("tor").innerHTML=s;
+  $("tornote").innerHTML="Thick bar: <b>likely range</b> (P10–P90). Thin line: possible. <b>"+
+    rows[0][0]+"</b> is the widest, and the only one that can move you by more than the ask itself.";
+}
+
+/* ---------- two-axis heatmap ---------- */
+var VARS=[
+  {k:"share",n:"share",min:0.05,max:0.40,fmt:function(v){return Math.round(v*100)+"%"}},
+  {k:"height",n:"height",min:2.41,max:6.07,fmt:function(v){return v.toFixed(1)}},
+  {k:"price",n:"price",min:900,max:1550,fmt:function(v){return "€"+Math.round(v)}},
+  {k:"years",n:"years",min:1,max:6,fmt:function(v){return v.toFixed(0)+"y"}},
+  {k:"land",n:"land",min:500,max:2000,fmt:function(v){return Math.round(v)+"m²"}},
+  {k:"flats",n:"flats",min:0.8,max:1.2,fmt:function(v){return (v>=1?"+":"")+Math.round((v-1)*100)+"%"}}
+];
+function varBy(k){for(var i=0;i<VARS.length;i++)if(VARS[i].k===k)return VARS[i];return VARS[0];}
+function valXY(k1,v1,k2,v2){
+  var share=ST.share,h=ST.h,price=ST.price,years=ST.years,area=ST.area,mult=ST.mult;
+  function set(k,v){
+    if(k==="share")share=v; if(k==="height")h=v; if(k==="price")price=v;
+    if(k==="years")years=v; if(k==="land")area=v; if(k==="flats")mult=v;
+  }
+  set(k1,v1);set(k2,v2);
+  return net(share*area*h,price*mult,years);
+}
+function draw2D(){
+  var xk=$("ax1").value,yk=$("ay").value,X=varBy(xk),Y=varBy(yk),N=7;
+  var L=46,R=486,T=14,B=286,cw=(R-L)/N,ch=(B-T)/N;
+  var g=[],lo=1e12,hi=0;
+  for(var j=0;j<N;j++)for(var i=0;i<N;i++){
+    var xv=X.min+(X.max-X.min)*(i+0.5)/N, yv=Y.min+(Y.max-Y.min)*(j+0.5)/N;
+    var v=valXY(xk,xv,yk,yv); g.push(v); if(v<lo)lo=v; if(v>hi)hi=v;
+  }
+  var s="",k=0;
+  for(j=0;j<N;j++)for(i=0;i<N;i++){
+    var y=j*ch+T;
+    s+="<rect x='"+(L+i*cw+1)+"' y='"+(y+1)+"' width='"+(cw-2)+"' height='"+(ch-2)+
+       "' fill='"+col(g[k],lo,hi)+"'/>";
+    s+="<text x='"+(L+i*cw+cw/2)+"' y='"+(y+ch/2+4)+"' class='num' text-anchor='middle' style='"+
+       ((g[k]-lo)/(hi-lo)>0.62?"fill:#fff":"")+"'>"+eurk(g[k])+"</text>";
+    k++;
+  }
+  for(i=0;i<N;i++){
+    var xv2=X.min+(X.max-X.min)*(i+0.5)/N;
+    s+="<text x='"+(L+i*cw+cw/2)+"' y='"+(B+14)+"' class='axis-s' text-anchor='middle'>"+X.fmt(xv2)+"</text>";
+  }
+  for(j=0;j<N;j++){
+    var yv2=Y.min+(Y.max-Y.min)*(j+0.5)/N;
+    s+="<text x='"+(L-6)+"' y='"+(T+j*ch+ch/2+4)+"' class='axis-s' text-anchor='end'>"+Y.fmt(yv2)+"</text>";
+  }
+  // current cell
+  var cx=Math.max(0,Math.min(N-1,Math.floor(((xk==="share"?ST.share:0)-0)/1)));
+  var xnow=(xk==="share"?ST.share:xk==="height"?ST.h:xk==="price"?ST.price:xk==="years"?ST.years:xk==="land"?ST.area:ST.mult);
+  var ynow=(yk==="share"?ST.share:yk==="height"?ST.h:yk==="price"?ST.price:yk==="years"?ST.years:yk==="land"?ST.area:ST.mult);
+  var ci=Math.max(0,Math.min(N-1,Math.floor((xnow-X.min)/(X.max-X.min)*N)));
+  var cj=Math.max(0,Math.min(N-1,Math.floor((ynow-Y.min)/(Y.max-Y.min)*N)));
+  s+="<rect x='"+(L+ci*cw+1)+"' y='"+(T+cj*ch+1)+"' width='"+(cw-2)+"' height='"+(ch-2)+
+     "' fill='none' stroke='#17181a' stroke-width='2'/>";
+  s+="<text x='"+(R)+"' y='"+(B+27)+"' class='axis-s' text-anchor='end'>"+X.n+" →</text>";
+  s+="<text x='"+(L)+"' y='"+(T-4)+"' class='axis-s'>"+Y.n+" ↓</text>";
+  $("grid2").innerHTML=s;
+  $("gridnote").innerHTML="Value today across <b>"+X.n+"</b> and <b>"+Y.n+
+    "</b>, everything else held where you set it. The black box is your current deal.";
+}
+(function(){
+  var opts=VARS.map(function(v){return "<option value='"+v.k+"'>"+v.n+"</option>"}).join("");
+  $("ax1").innerHTML=opts; $("ay").innerHTML=opts;
+  $("ax1").value="price"; $("ay").value="years";
+  $("ax1").addEventListener("change",draw2D);
+  $("ay").addEventListener("change",draw2D);
+})();
+
+/* ---------- waterfall: gross -> today ---------- */
+function drawWaterfall(){
+  var m2=ST.share*ST.area*ST.h, price=effPrice()*ST.mult;
+  var gross=m2*price;
+  var agent=0.03*gross;
+  var taxable=gross-agent;
+  var tax=0.15*Math.max(0,taxable-BASIS);
+  var net3=taxable-tax;
+  var today=net3/Math.pow(1.05,ST.years);
+  var wait=net3-today;
+
+  var W=1040,H=280,L=90,R=940,T=34,B=230;
+  var top=Math.max(gross,today)*1.05;
+  var Y=function(v){return B-(v/top)*(B-T)};
+  var bars=[
+    {x:1,abs:gross,lab:"Gross",v:gross,col:"#1f5f5b"},
+    {x:2,d:-agent,lab:"Agent 3%",v:-agent,col:"#a8482c"},
+    {x:3,d:-tax,lab:"Tax 15%",v:-tax,col:"#a8482c"},
+    {x:4,d:-wait,lab:"Waiting",v:-wait,col:"#a8482c"},
+    {x:5,abs:today,lab:"Today",v:today,col:"#1f5f5b"}
+  ];
+  var run=0,step=(R-L)/5, bw=step*0.5;
+  var s="";
+  s+="<line x1='"+L+"' y1='"+B+"' x2='"+R+"' y2='"+B+"' stroke='#dcd6ca'/>";
+  bars.forEach(function(b){
+    var x=L+step*(b.x-0.5)-bw/2;
+    var y0,y1;
+    if(b.abs!==undefined){ y0=Y(0); y1=Y(b.abs); }
+    else { y0=Y(run); y1=Y(run+b.d); }
+    var hgt=Math.abs(y1-y0);
+    if(hgt<1){ s+="<line x1='"+x+"' y1='"+y0+"' x2='"+(x+bw)+"' y2='"+y0+"' stroke='"+b.col+"' stroke-width='2'/>"; }
+    else { s+="<rect x='"+x+"' y='"+Math.min(y0,y1)+"' width='"+bw+"' height='"+hgt+
+       "' fill='"+b.col+"' opacity='"+(b.abs!==undefined?".85":".35")+"'/>"; }
+    s+="<text x='"+(x+bw/2)+"' y='"+((Math.min(y0,y1))-6)+"' class='num-b' text-anchor='middle'>"+
+       (Math.abs(b.v)<1?"—":eurk(b.v))+"</text>";
+    s+="<text x='"+(x+bw/2)+"' y='"+(B+15)+"' class='axis' text-anchor='middle'>"+b.lab+"</text>";
+    if(b.abs!==undefined) run=b.abs; else run+=b.d;
+    if(b.x<5)
+      s+="<line x1='"+(x+bw)+"' y1='"+Y(run)+"' x2='"+(x+step-bw/2)+"' y2='"+Y(run)+
+         "' stroke='#b9b3a6' stroke-dasharray='2 2'/>";
+  });
+  $("sankey").innerHTML=s;
+  $("sanksub").textContent="your side of the deal";
+  var cuts="€"+Math.round(price).toLocaleString("en-GB")+" a metre";
+  $("sankeynote").innerHTML="<b>"+eurk(gross)+"</b> of flats at <b>€"+
+    Math.round(effPrice()).toLocaleString("en-GB")+"</b> a sellable metre ("+cuts+
+    "), less <b>"+eurk(agent)+"</b> agent, <b>"+eurk(tax)+"</b> tax, and <b>"+
+    eurk(wait)+"</b> for waiting "+(ST.years)+" years — <b>"+eurk(today)+
+    "</b> in your hand today. Revalue before 31 December 2026 to pay 5% instead of 15% on the step-up.";
+}
+
+/* ---------- ladder ---------- */
+function drawLadder(){
+  var offer=value(ST.share,ST.h,ST.mult,ST.years,ST.area);
+  var s="",ceilRow=false;
+  for(var sh=5;sh<=50;sh+=5){
+    var m2=sh/100*ST.area*ST.h, g=m2*ST.price, v=value(sh/100,ST.h,ST.mult,ST.years,ST.area);
+    var hi=Math.abs(sh/100-ST.share)<0.025;
+    s+="<tr class='"+(hi?"hi":"")+"'><td>"+sh+"%</td><td>"+
+      Math.round(m2).toLocaleString("en-GB")+"</td><td>"+eurk(g)+"</td><td>"+eurk(v)+"</td><td>"+
+      (offer>=v?"+":"−")+eurk(Math.abs(offer-v))+"</td></tr>";
+  }
+  $("lad").innerHTML=s;
+  $("ladsub").textContent="at height "+ST.h.toFixed(2)+" · Albania 30% · Greece 40%";
+}
+
+/* ---------- verdict ---------- */
+function verdict(sh){
+  if(sh<0.20) return ["Undersell","bad","the rest stays with the building"];
+  if(sh<0.27) return ["Low end","bad","inside the range, at the bottom"];
+  if(sh<0.33) return ["Fair","ok","the Albanian norm pays this"];
+  if(sh<0.40) return ["Above Albania","ok","above 30%, below the Greek norm"];
+  if(sh<0.50) return ["Regional","ok","Greece 30–50%, Turkey 30–60%"];
+  return ["Beyond region","bad","above anything in the region"];
+}
+function render(){
+  var sh=ST.share;
+  var offer=value(sh,ST.h,ST.mult,ST.years,ST.area);
+  var fair=value(0.30,ST.h,ST.mult,ST.years,ST.area);
+  var floors=floorsOf(ST.h,ST.cov);
+  var v=verdict(sh);
+
+  paintTrack();paintFill();
+  $("amtv").textContent=ST.mode==="cash"?eurk(ST.amount):ST.mode==="share"?(+ST.amount).toFixed(1)+"%":Math.round(ST.amount)+" m²";
+  $("hv").textContent=ST.h.toFixed(2);
+  $("v2").textContent=Math.round(sh*100)+"%"+(ST.over?"+":"");
+  (function(){
+    var filled=Math.round(Math.min(1,sh)*100),s2="";
+    for(var k=0;k<100;k++){
+      var cx=k%10, cy=Math.floor(k/10);
+      s2+="<rect x='"+(cx*10+0.6)+"' y='"+(cy*10+0.6)+"' width='8.8' height='8.8' rx='1' fill='"+
+          (k<filled?"#1f5f5b":"#e9e4d8")+"'/>";
+    }
+    $("waffle").innerHTML=s2;
+  })();
+  $("v2s").textContent="of the flats built at "+ST.h.toFixed(2);
+  $("v5").textContent=Math.round(floors);
+  $("v5s").textContent=floors>11.5?"above the 11 granted":"at "+(ST.cov*100)+"% of the plot";
+  $("v4").textContent=v[0];
+  $("v4").className="n "+v[1];
+  $("v4s").textContent=v[2];
+
+  var gfa=ST.area*ST.h;
+  var m2now=sh*gfa, m2fair=0.30*gfa;
+  var needW=Math.round(0.30*gfa/0.80/5)*5;
+  $("counsel").innerHTML=eur(offer)+" buys <b>"+Math.round(sh*100)+"%</b> of what this plot can carry: <b>"+
+    (Math.round(m2now/10)*10).toLocaleString("en-GB")+" m²</b> of the <b>"+Math.round(gfa).toLocaleString("en-GB")+
+    " m²</b> of flats, or <b>"+Math.round(floors)+" floors</b> over "+(ST.cov*100)+"% of the plot. "+
+    "At the 30% norm those flats would be <b>"+(Math.round(m2fair/10)*10).toLocaleString("en-GB")+
+    " m²</b>, worth <b>"+eurk(Math.round(fair/5000)*5000)+"</b>. Counter at "+
+    eurk(Math.round(fair/5000)*5000)+", or take <b>"+
+    needW.toLocaleString("en-GB")+" m²</b> of named flats."+
+    (ST.over?" <b style='color:#a8482c'>The offer is more than the whole building — check the unit.</b>":"");
+
+  var sT=shareFor(ST.target,ST.h), hT=heightFor(ST.target,sh);
+  $("goal").innerHTML="To reach <b>"+eurk(ST.target)+"</b>: <b>"+
+    (sT>1?">100%":Math.round(sT*100)+"%")+"</b> at height "+ST.h.toFixed(2)+
+    (hT===null?" — or no height within 2.41–6.07 at "+Math.round(sh*100)+"%."
+              :" — or <b>"+hT.toFixed(1)+"</b> at the current "+Math.round(sh*100)+"%.");
+  var gap=0.30-sh, needH=0.30*ST.h/sh;
+  $("mind").innerHTML=gap<=0
+    ? "Nothing to fix: the offer is at or above the 30% norm."
+    : "The <b>"+Math.round(gap*100)+"-point gap</b> is <b>"+
+      Math.round(gap*gfa).toLocaleString("en-GB")+" m²</b> at average quality. Paid in the worst flats, "+
+      "the same value needs <b>"+needW.toLocaleString("en-GB")+" m²</b> — "+
+      Math.round((needW/m2fair-1)*100)+"% more area. "+
+      (needH<=6.07
+        ? "Height alone could close it: it would take intensity <b>"+needH.toFixed(1)+"</b> instead of "+ST.h.toFixed(2)+"."
+        : "Height cannot close it: it would take intensity <b>"+needH.toFixed(1)+"</b>, and the most granted here is 6.07.");
+
+  updateTicks();
+  var v0=net(0.30*gfa,effPrice(),0), vN=value(0.30,ST.h,1,ST.years,ST.area);
+  $("yrsbh").textContent="Waiting "+ST.years+" year"+(ST.years===1?"":"s")+" costs "+eurk(v0-vN)+" at this height";
+  drawOpts();
+  updateMarker();drawFloors();drawECDF();drawTornado();drawWaterfall();draw2D();
+}
+
+/* ---------- options strip ---------- */
+function drawOpts(){
+  var land=ST.area*130;
+  var offer=value(ST.share,ST.h,ST.mult,ST.years,ST.area);
+  var fair=value(0.30,ST.h,ST.mult,ST.years,ST.area);
+  var reg=value(0.40,ST.h,ST.mult,ST.years,ST.area);
+  var max=Math.max(reg,offer)*1.10;
+  var W=1040,L=24,R=1016,Y=54;
+  var X=function(v){return L+Math.max(0,v)/max*(R-L)};
+  var s="";
+  s+="<line x1='"+L+"' y1='"+Y+"' x2='"+R+"' y2='"+Y+"' stroke='#dcd6ca'/>";
+  s+="<text x='"+L+"' y='"+(Y+26)+"' class='axis'>€0</text>";
+  var pts=[
+    {v:land,n:"land asks",c:"#9b968c",a:"start"},
+    {v:offer,n:"the offer",c:"#b5734f",a:"middle"},
+    {v:fair,n:"fair at 30%",c:"#1f5f5b",a:"middle"},
+    {v:reg,n:"ask at 40%",c:"#7fb3ac",a:"end"}
+  ];
+  pts.forEach(function(p,i){
+    var x=X(p.v);
+    s+="<line x1='"+x+"' y1='"+(Y-10)+"' x2='"+x+"' y2='"+(Y+10)+"' stroke='"+p.c+"' stroke-width='2'/>";
+    s+="<circle cx='"+x+"' cy='"+Y+"' r='5' fill='"+p.c+"'/>";
+    s+="<text x='"+x+"' y='"+(Y-16)+"' class='lab' text-anchor='"+p.a+"'>"+p.n+"</text>";
+    s+="<text x='"+x+"' y='"+(Y+22)+"' class='num-b' text-anchor='"+p.a+"'>"+eurk(Math.round(p.v/5000)*5000)+"</text>";
+  });
+  $("opts").innerHTML=s;
+  var list="";
+  pts.forEach(function(p){
+    list+="<div class='orow'><span class='odot' style='background:"+p.c+"'></span>"+
+          "<span class='on'>"+p.n+"</span><b>"+eurk(Math.round(p.v/5000)*5000)+"</b></div>";
+  });
+  $("optlist").innerHTML=list;
+}
+
+/* ---------- drag ---------- */
+(function(){
+  var svg=$("surf"),drag=false;
+  function move(e){
+    var r=svg.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width*1040;
+    var y=(e.clientY-r.top)/r.height*420;
+    ST.h=Math.round(Math.max(2.41,Math.min(6.07,ix(x)))*100)/100;
+    ST.share=Math.max(0.05,Math.min(0.40,iy(y)));
+    $("h").value=ST.h;
+    var a=ST.mode==="cash"?Math.round(value(ST.share,ST.h,ST.mult,ST.years,ST.area))
+         :ST.mode==="share"?+(ST.share*100).toFixed(1)
+         :Math.round(ST.share*ST.area*ST.h);
+    $("amt").value=a; ST.amount=a;
+    render();
+  }
+  svg.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch")return;
+    drag=true;svg.classList.add("drag");svg.setPointerCapture(e.pointerId);move(e);e.preventDefault();
+  });
+  svg.addEventListener("pointermove",function(e){if(drag){move(e);e.preventDefault();}});
+  svg.addEventListener("pointerup",function(){drag=false;svg.classList.remove("drag");});
+  svg.addEventListener("pointercancel",function(){drag=false;svg.classList.remove("drag");});
+})();
+
+function updateTicks(){
+  var vals=[2.41,3.70,4.00,4.80,6.07],box=$("ticks"),html="";
+  vals.forEach(function(v){
+    html+="<span style='left:"+((v-2.41)/(6.07-2.41)*100)+"%'>"+v.toFixed(2)+"</span>";
+  });
+  box.innerHTML=html;
+}
+
+
+buildSurface();
+ST.share=cashToShare(ST.amount,ST.h,ST.mult,ST.years,ST.area);
+render();
+
+})();
+</script>
+</body>
+</html>
