@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Çmimi i ofertës</title>
+<title>Sa vlen oferta</title>
 <style>
 :root{
   --paper:#fcfbf8; --ink:#17181a; --muted:#6f6b63; --faint:#9b968c;
@@ -232,13 +232,13 @@ footer ol{padding-left:16px;margin:6px 0 0}
 <div class="ministicky" id="mini"></div>
 
 <div class="vd">
-  <div class="vdc"><div class="l">Do të zotëroje</div><div class="n" id="v2">21%</div>
-    <svg class="wf" id="waffle" viewBox="0 0 100 100" role="img" aria-label="Share of the building"></svg>
+  <div class="vdc"><div class="l">Pjesa juaj</div><div class="n" id="v2">21%</div>
+    <svg class="wf" id="waffle" viewBox="0 0 100 100" role="img" aria-label="Pjesa e ndërtesës"></svg>
     <div class="s" id="v2s">e apartamenteve të ndërtuara</div></div>
   <div class="vdc"><div class="l">Kate</div><div class="n" id="v5">8</div>
     <div class="s" id="v5s">në 50% të truallit</div></div>
-  <div class="vdc"><div class="l">Përfundimi</div><div class="n bad" id="v4">Nënvlerësim</div>
-    <div class="s" id="v4s">pjesa tjetër mbetet te ndërtesa</div></div>
+  <div class="vdc"><div class="l">Përfundimi</div><div class="n bad" id="v4">Ofertë e ulët</div>
+    <div class="s" id="v4s">pjesa tjetër i mbetet ndërtuesit</div></div>
 </div>
 
 <p class="counsel" id="counsel">—</p>
@@ -255,14 +255,14 @@ footer ol{padding-left:16px;margin:6px 0 0}
         <button data-v="share">Pjesë %</button>
         <button data-v="m2">Apartamente m²</button>
       </div>
-      <span class="bh">Çfarë është në tavolinë</span>
+      <span class="bh">Çfarë ofrohet</span>
     </div>
-    <div class="bgrp grow" id="amtgrp"><span class="bl" id="amtlabel">Shuma në dorë</span>
+    <div class="bgrp grow" id="amtgrp"><span class="bl" id="amtlabel">Shuma</span>
       <div class="amrow">
         <input type="range" id="amt" class="banded" min="100000" max="3000000" step="5000" value="650000">
         <span class="v" id="amtv">€650k</span>
       </div>
-      <span class="bh">Vetë shuma · shiriti ndahet në vlerën e drejtë</span>
+      <span class="bh">Shiriti tregon vlerën e drejtë</span>
     </div>
   </div>
 
@@ -273,44 +273,44 @@ footer ol{padding-left:16px;margin:6px 0 0}
     <div class="bgrp"><span class="bl">Trualli</span>
       <div class="hrow"><input type="range" class="fill" id="land" min="500" max="2000" step="100" value="1000">
         <span class="v" id="landv">1,000 m²</span></div>
-      <span class="bh">500 m² ka dokumente; pjesa tjetër jo</span>
+      <span class="bh">500 m² kanë dokumente; pjesa tjetër jo</span>
     </div>
-    <div class="bgrp grow2"><span class="bl">Lartësia e ndërtimit</span>
+    <div class="bgrp grow2"><span class="bl">Intensiteti</span>
       <div class="hrow">
         <input type="range" class="fill" id="h" min="2" max="6" step="0.1" value="4">
         <span class="v" id="hv">4.00</span>
       </div>
       <div class="ticks" id="ticks"></div>
-      <span class="bh">4.0 do të thotë 4,000 m² apartamente mbi 1,000 m² truall</span>
+      <span class="bh">4.0 = 4,000 m² apartamente mbi 1,000 m² truall</span>
     </div>
-    <div class="bgrp"><span class="bl">Zënia e truallit</span>
+    <div class="bgrp"><span class="bl">Sipërfaqja e ndërtimit</span>
       <div class="hrow"><input type="range" class="fill" id="covs" min="30" max="70" step="5" value="50">
         <span class="v" id="covv">50%</span></div>
-      <span class="bh">Sa e truallit mbulon ndërtesa</span>
+      <span class="bh">Sa e truallit zë ndërtesa</span>
     </div>
     <div class="bgrp"><span class="bl">Apartamentet</span>
       <div class="hrow"><input type="range" class="fill" id="units" min="0.8" max="1.2" step="0.01" value="1">
         <span class="v" id="unitsv">0%</span></div>
-      <span class="bh">±20% mbi çmimin për m² · majtas kati përdhe nga pas</span>
+      <span class="bh">±20% mbi çmim · majtas = kati përdhe nga pas</span>
     </div>
   </div>
 
   <div class="glabel">Supozimet</div>
   <div class="brow">
-    <div class="bgrp"><span class="bl">Dorëzimi pas</span>
+    <div class="bgrp"><span class="bl">Dorëzimi (vite)</span>
       <div class="yrow"><input type="range" class="fill" id="yrs" min="1" max="6" step="1" value="3">
         <span class="v" id="yrv">3</span></div>
-      <span class="bh" id="yrsbh">Vite deri në çelësa; pritja kushton 5% në vit</span>
+      <span class="bh" id="yrsbh">Sa vjet deri në çelësa; pritja kushton 5% në vit</span>
     </div>
     <div class="bgrp grow"><span class="bl">Çmimi i apartamenteve (€/m²)</span>
       <div class="amrow"><input type="range" class="fill" id="price" min="1000" max="1500" step="10" value="1200">
         <span class="v" id="pricev">€1,200</span></div>
-      <span class="bh">çmime kërkese: €1,000–€1,500, mesatarja €1,200</span>
+      <span class="bh">çmimet e kërkuara: €1,000–€1,500, mesatarja €1,200</span>
     </div>
     <div class="bgrp grow"><span class="bl">Objektivi</span>
       <div class="amrow"><input type="range" class="fill" id="target" min="100000" max="3000000" step="5000" value="1000000">
         <span class="v" id="targetv">€1m</span></div>
-      <span class="bh">Vija e trashë në sipërfaqe: çdo marrëveshje që paguan kaq</span>
+      <span class="bh">Vija e trashë tregon çdo marrëveshje që jep këtë vlerë</span>
     </div>
   </div>
 
@@ -320,23 +320,23 @@ footer ol{padding-left:16px;margin:6px 0 0}
 
   <div class="row">
     <section class="panel">
-      <div class="plabel"><span>E gjithë sipërfaqja</span><em>tërhiq pikën · çdo çmim mbi të</em></div>
-      <svg id="surf" viewBox="0 0 520 420" role="img" aria-label="Value surface"></svg>
+      <div class="plabel"><span>E gjithë sipërfaqja</span><em>tërhiq pikën për të ndryshuar ofertën</em></div>
+      <svg id="surf" viewBox="0 0 520 420" role="img" aria-label="Sipërfaqja e vlerës"></svg>
       <div class="swipe" style="display:none">rrëshqit →</div>
-      <div class="mini">Çdo pjesë dhe çdo lartësi, e çmuar sot. Më e errët = më shumë para; pika është oferta — tërhiqe.</div>
+      <div class="mini">Çdo pjesë dhe çdo lartësi, e çmuar sot. Më e errët = më shumë para. Pika është oferta — tërhiqe.</div>
     </section>
   </div>
 
   <div class="row">
     <section class="panel">
-      <div class="plabel"><span>Lartësia dhe zënia</span><em>si duket ndërtesa</em></div>
-      <svg id="flr" viewBox="0 0 500 235" role="img" aria-label="Floors by height and footprint"></svg>
+      <div class="plabel"><span>Intensiteti dhe sipërfaqja</span><em>si duket ndërtesa</em></div>
+      <svg id="flr" viewBox="0 0 500 235" role="img" aria-label="Katet sipas intensitetit dhe sipërfaqes"></svg>
       <div class="mini" id="flrnote">—</div>
     </section>
 
     <section class="panel">
-      <div class="plabel"><span>Ku ndodhet oferta</span><em>një kreshtë për lartësi</em></div>
-      <svg id="ecdf" viewBox="0 0 500 330" role="img" aria-label="ECDF of fair value"></svg>
+      <div class="plabel"><span>Ku ndodhet oferta</span><em>një kurbë për çdo lartësi</em></div>
+      <svg id="ecdf" viewBox="0 0 500 330" role="img" aria-label="Shpërndarja e vlerës së drejtë"></svg>
       <div class="mini" id="ecdfnote">—</div>
     </section>
   </div>
@@ -344,23 +344,23 @@ footer ol{padding-left:16px;margin:6px 0 0}
   <div class="row">
     <section class="panel">
       <div class="plabel"><span>Çfarë lëviz vlerën e drejtë</span><em>një faktor në herë</em></div>
-      <svg id="tor" viewBox="0 0 500 250" role="img" aria-label="Tornado"></svg>
+      <svg id="tor" viewBox="0 0 500 250" role="img" aria-label="Ndjeshmëria"></svg>
       <div class="mini" id="tornote">—</div>
     </section>
 
     <section class="panel">
-      <div class="plabel"><span>Vlera sipas dy</span><em class="axrow">
+      <div class="plabel"><span>Vlera sipas dy variablave</span><em class="axrow">
         <select id="ax1"></select><span>×</span><select id="ay"></select>
       </em></div>
-      <svg id="grid2" viewBox="0 0 500 330" role="img" aria-label="Value across two variables"></svg>
+      <svg id="grid2" viewBox="0 0 500 330" role="img" aria-label="Vlera sipas dy variablave"></svg>
       <div class="mini" id="gridnote">—</div>
     </section>
   </div>
 
   <div class="row">
     <section class="panel">
-      <div class="plabel"><span>Nga bruto në sot</span><em id="sanksub">ana juaj e marrëveshjes</em></div>
-      <svg id="sankey" viewBox="0 0 1040 300" role="img" aria-label="Money flow of the assembly"></svg>
+      <div class="plabel"><span>Nga bruto te parat</span><em id="sanksub">pjesa juaj</em></div>
+      <svg id="sankey" viewBox="0 0 1040 300" role="img" aria-label="Rrjedha e parave"></svg>
       <div class="mini" id="sankeynote">—</div>
     </section>
   </div>
@@ -368,14 +368,14 @@ footer ol{padding-left:16px;margin:6px 0 0}
 </div>
 
 <footer>
-  <b>Modeli.</b> Vlera = pjesë × lartësi × truall × çmim, minus 3% agjenci, 15% tatim mbi bazën
-  €150,000, skontuar 5% në vit pa rritje çmimesh. Diferenca e apartamenteve ±20%. Asgjë këtu nuk
-  është parashikim: leja nuk është dhënë.
+  <b>Modeli.</b> Vlera = pjesa × intensiteti × trualli × çmimi, minus 3% agjenci, 15% tatim mbi
+  bazën €150,000, zbritur 5% në vit, pa rritje çmimesh. Diferenca e apartamenteve ±20%. Nuk është
+  parashikim: leja nuk është dhënë.
   <ol>
-    <li>Çmimi: çmime kërkese €1,000–€1,500/m²; €1,200 përdorur.</li>
-    <li>Lartësitë: leje lokale, intensiteti 2–6. Katet = intensiteti ÷ zënia.</li>
+    <li>Çmimi: çmimet e kërkuara €1,000–€1,500/m²; përdorur €1,200.</li>
+    <li>Intensiteti: lejet lokale, 2–6. Katet = intensiteti ÷ sipërfaqja e ndërtimit.</li>
     <li>Pjesa: 30% është kërkesa e zakonshme; mbi 40% është e rrallë.</li>
-    <li>Tatimi: 15% mbi fitimin; një rivlerësim mund ta ulë në 5%.</li>
+    <li>Tatimi: 15% mbi fitimin; një rivlerësim e ul në 5%.</li>
   </ol>
 </footer>
 
@@ -482,20 +482,20 @@ function readAmount(){
 
 seg("mode",function(v){
   ST.mode=v;
-  if(v==="cash"){$("amt").min=100000;$("amt").max=3000000;$("amt").step=5000;$("amtlabel").textContent="Cash amount";}
-  if(v==="share"){$("amt").min=5;$("amt").max=50;$("amt").step=0.5;$("amtlabel").textContent="Share of the built area";}
-  if(v==="m2"){$("amt").min=50;$("amt").max=3000;$("amt").step=5;$("amtlabel").textContent="Square metres of flats";}
+  if(v==="cash"){$("amt").min=100000;$("amt").max=3000000;$("amt").step=5000;$("amtlabel").textContent="Shuma";}
+  if(v==="share"){$("amt").min=5;$("amt").max=50;$("amt").step=0.5;$("amtlabel").textContent="Pjesa e ndërtesës";}
+  if(v==="m2"){$("amt").min=50;$("amt").max=3000;$("amt").step=5;$("amtlabel").textContent="Metra katrorë apartamente";}
   setAmountFromShare(); readAmount(); render();
 });
-$("land").addEventListener("input",function(){ST.area=+this.value;$("landv").textContent=ST.area.toLocaleString("en-GB")+" m²";readAmount();buildSurface();render();});
+$("land").addEventListener("input",function(){ST.area=+this.value;$("landv").textContent=ST.area.toLocaleString("en-GB")+" m²";readAmount();scheduleSurface();render();});
 $("covs").addEventListener("input",function(){ST.cov=+this.value/100;$("covv").textContent=this.value+"%";render();});
 $("units").addEventListener("input",function(){ST.mult=+this.value;$("unitsv").textContent=(ST.mult>=1?"+":"")+Math.round((ST.mult-1)*100)+"%";readAmount();buildSurface();render();});
 
 $("h").addEventListener("input",function(){ST.h=+this.value;readAmount();render();});
 $("amt").addEventListener("input",function(){readAmount();render();});
-$("yrs").addEventListener("input",function(){ST.years=+this.value;$("yrv").textContent=ST.years;readAmount();buildSurface();render();});
-$("price").addEventListener("input",function(){ST.price=+this.value;$("pricev").textContent=eur(ST.price);readAmount();buildSurface();render();});
-$("target").addEventListener("input",function(){ST.target=+this.value;$("targetv").textContent=eurk(ST.target);buildSurface();render();});
+$("yrs").addEventListener("input",function(){ST.years=+this.value;$("yrv").textContent=ST.years;readAmount();scheduleSurface();render();});
+$("price").addEventListener("input",function(){ST.price=+this.value;$("pricev").textContent=eur(ST.price);readAmount();scheduleSurface();render();});
+$("target").addEventListener("input",function(){ST.target=+this.value;$("targetv").textContent=eurk(ST.target);scheduleSurface();render();});
 
 /* ---------- surface ---------- */
 var MOBILE=window.innerWidth<760;
@@ -519,7 +519,7 @@ function levelAt(L,I){
   return (lo+hi)/200;
 }
 function buildSurface(){
-  var nx=150,ny=76,s="",lo=1e12,hi=0,g=[];
+  var nx=MOBILE?56:120,ny=MOBILE?28:52,s="",lo=1e12,hi=0,g=[];
   for(var j=0;j<ny;j++)for(var i=0;i<nx;i++){
     var I=DX+(DXE-DX)*(i+0.5)/nx, sh=DY+(DYE-DY)*(j+0.5)/ny;
     var v=value(sh,I,ST.mult,ST.years,ST.area); g.push(v); if(v<lo)lo=v; if(v>hi)hi=v;
@@ -534,8 +534,8 @@ function buildSurface(){
   var step=Math.max(250000,Math.round((hi-lo)/5/250000)*250000);
   for(var L=step;L<hi;L+=step){
     var pts=[];
-    for(var q=0;q<=100;q++){
-      var I3=DX+(DXE-DX)*q/100, sh3=levelAt(L,I3);
+    for(var q=0;q<=(MOBILE?40:80);q++){
+      var I3=DX+(DXE-DX)*q/(MOBILE?40:80), sh3=levelAt(L,I3);
       if(sh3!==null)pts.push([sx(I3).toFixed(1),sy(sh3).toFixed(1)]);
     }
     if(pts.length>1)
@@ -557,10 +557,10 @@ function buildSurface(){
     s+="<line x1='"+(SU.x0-4)+"' y1='"+sy(t/100)+"' x2='"+SU.x0+"' y2='"+sy(t/100)+"' stroke='#b9b3a6'/>";
     s+="<text x='"+(SU.x0-8)+"' y='"+(sy(t/100)+4)+"' class='axis' text-anchor='end'>"+t+"%</text>";
   });
-  s+="<text x='"+SU.x1+"' y='"+(SU.y1+32)+"' class='axis' text-anchor='end'>lartësia e lejuar →</text>";
+  s+="<text x='"+SU.x1+"' y='"+(SU.y1+32)+"' class='axis' text-anchor='end'>intensiteti i lejuar →</text>";
   var tpts=[];
-  for(var tq=0;tq<=100;tq++){
-    var tI=DX+(DXE-DX)*tq/100, tsh=levelAt(ST.target,tI);
+  for(var tq=0;tq<=(MOBILE?40:80);tq++){
+    var tI=DX+(DXE-DX)*tq/(MOBILE?40:80), tsh=levelAt(ST.target,tI);
     if(tsh!==null)tpts.push([sx(tI).toFixed(1),sy(tsh).toFixed(1)]);
   }
   if(tpts.length>1){
@@ -616,7 +616,7 @@ function drawFloors(){
   s+="<text x='"+(L)+"' y='"+(T-4)+"' class='axis-s'>kate · e kuqe = mbi 11 e lejuara</text>";
   $("flr").innerHTML=s;
   var f=floorsOf(ST.h,ST.cov);
-  $("flrnote").innerHTML="<b>"+Math.round(f)+" kate</b> në intensitetin "+ST.h.toFixed(2)+" on "+
+  $("flrnote").innerHTML="<b>"+Math.round(f)+" kate</b> me intensitetin "+ST.h.toFixed(2)+" mbi "+
     (ST.cov*100)+"% të truallit"+(f>11?" — mbi atë që lejohet këtu":"")+".";
 }
 
@@ -628,7 +628,7 @@ function gauss(rnd){rnd=rnd||Math.random;var u=0,v=0;while(!u)u=rnd();while(!v)v
 function drawECDF(){
   var HS=[2,3,4,5,6];
   var W=500,H=330,pl=44,pr=10,pt=12,pb=24;
-  var n=2500,rnd=mulberry32(4242),series=[],maxv=0;
+  var n=MOBILE?700:2500,rnd=mulberry32(4242),series=[],maxv=0;
   HS.forEach(function(hh){
     var vals=[];
     for(var i=0;i<n;i++){
@@ -672,7 +672,7 @@ function drawECDF(){
   var at=series.filter(function(x){return Math.abs(x.h-ST.h)<0.005;})[0]||series[2];
   var below=at.vals.filter(function(v){return v<off;}).length/n;
   $("ecdfnote").innerHTML="Në lartësinë <b>"+at.h.toFixed(2)+"</b> oferta kalon <b>"+
-    Math.round(below*100)+"%</b> të rezultateve. Çdo kreshtë është një lartësi e lejuar; numrat janë mesatare.";
+    Math.round(below*100)+"%</b> të rasteve. Çdo kurbë është një lartësi e lejuar; numrat janë mesataret.";
 }
 
 /* ---------- tornado ---------- */
@@ -713,8 +713,8 @@ function drawTornado(){
     s+="<text x='"+(X(r[2])+5)+"' y='"+(y+3)+"' class='num'>"+eurk(r[2])+"</text>";
   });
   $("tor").innerHTML=s;
-  $("tornote").innerHTML="Shiriti i trashë: <b>intervali i mundshëm</b> (P10–P90). Vija e hollë: i munduri. <b>"+
-    rows[0][0]+"</b> është më i gjeri, dhe i vetmi që mund të lëvizë më shumë se vetë kërkesa.";
+  $("tornote").innerHTML="Shiriti i trashë: <b>intervali i mundshëm</b> (P10–P90). Vija e hollë: maksimumi. <b>"+
+    rows[0][0]+"</b> lëviz më shumë.";
 }
 
 /* ---------- two-axis heatmap ---------- */
@@ -773,7 +773,7 @@ function draw2D(){
   s+="<text x='"+(L)+"' y='"+(T-4)+"' class='axis-s'>"+Y.n+" ↓</text>";
   $("grid2").innerHTML=s;
   $("gridnote").innerHTML="Vlera sot sipas <b>"+X.n+"</b> × <b>"+Y.n+
-    "</b>, gjithçka tjetër si e ke vendosur. Kutia e zezë është marrëveshja aktuale.";
+    "</b>, të tjerat si i ke vendosur. Kutia e zezë është marrëveshja juaj.";
 }
 (function(){
   var opts=VARS.map(function(v){return "<option value='"+v.k+"'>"+v.n+"</option>"}).join("");
@@ -825,12 +825,12 @@ function drawWaterfall(){
          "' stroke='#b9b3a6' stroke-dasharray='2 2'/>";
   });
   $("sankey").innerHTML=s;
-  $("sanksub").textContent="ana juaj e marrëveshjes";
+  $("sanksub").textContent="pjesa juaj";
   $("sankeynote").innerHTML="<b>"+eurk(gross)+"</b> apartamente me <b>€"+
     Math.round(price).toLocaleString("en-GB")+"</b> metër, minus <b>"+eurk(agent)+
     "</b> agjenci, <b>"+eurk(tax)+"</b> tatim, dhe <b>"+
     eurk(wait)+"</b> për pritjen "+(ST.years)+" vjet — <b>"+eurk(today)+
-    "</b> në dorë sot. Një rivlerësim mund ta ulë tatimin nga 15% në 5%.";
+    "</b> në dorë sot. Rivlerësimi e ul tatimin nga 15% në 5%.";
 }
 
 /* ---------- ladder ---------- */
@@ -850,13 +850,17 @@ function drawLadder(){
 
 /* ---------- verdict ---------- */
 function verdict(sh){
-  if(sh<0.20) return ["Nënvlerësim","bad","pjesa tjetër mbetet te ndërtesa"];
-  if(sh<0.27) return ["E ulët","bad","brenda intervalit, në fund"];
+  if(sh<0.20) return ["Ofertë e ulët","bad","pjesa tjetër i mbetet ndërtuesit"];
+  if(sh<0.27) return ["Në kufi","bad","brenda intervalit, në fund"];
   if(sh<0.33) return ["E drejtë","ok","30% është norma e zakonshme"];
   if(sh<0.40) return ["Mbi normë","ok","mbi 30%, ende e besueshme"];
   if(sh<0.50) return ["Në krye","ok","në majë të asaj që është parë"];
   return ["Jashtë","bad","mbi çdo gjë të parë këtu"];
 }
+function heavyNow(){drawECDF();drawTornado();drawWaterfall();draw2D();}
+var tH=null,tS=null;
+function scheduleHeavy(){clearTimeout(tH);tH=setTimeout(heavyNow,130);}
+function scheduleSurface(){clearTimeout(tS);tS=setTimeout(buildSurface,130);}
 function render(){
   var sh=ST.share;
   var offer=value(sh,ST.h,ST.mult,ST.years,ST.area);
@@ -877,7 +881,7 @@ function render(){
     }
     $("waffle").innerHTML=s2;
   })();
-  $("v2s").textContent="e apartamenteve në "+ST.h.toFixed(2);
+  $("v2s").textContent="e apartamenteve ("+ST.h.toFixed(2)+")";
   $("v5").textContent=Math.round(floors);
   $("v5s").textContent=floors>11.5?"mbi 11 e lejuara":"në "+(ST.cov*100)+"% të truallit";
   $("v4").textContent=v[0];
@@ -887,30 +891,28 @@ function render(){
   var gfa=ST.area*ST.h;
   var m2now=sh*gfa, m2fair=0.30*gfa;
   var needW=Math.round(0.30*gfa/0.80/5)*5;
-  $("counsel").innerHTML=eur(offer)+" blejnë <b>"+Math.round(sh*100)+"%</b> të asaj që mund të mbajë trualli: <b>"+
-    (Math.round(m2now/10)*10).toLocaleString("en-GB")+" m²</b> nga <b>"+Math.round(gfa).toLocaleString("en-GB")+
-    " m²</b> apartamente, ose <b>"+Math.round(floors)+" kate</b> mbi "+(ST.cov*100)+"% të truallit. "+
-    "Sipas normës 30%, ato do të ishin <b>"+(Math.round(m2fair/10)*10).toLocaleString("en-GB")+
-    " m²</b>, me vlerë <b>"+eurk(Math.round(fair/5000)*5000)+"</b>. Kundërofertë "+
-    eurk(Math.round(fair/5000)*5000)+", ose merr <b>"+
-    needW.toLocaleString("en-GB")+" m²</b> apartamente të përcaktuara."+
+  $("counsel").innerHTML=eur(offer)+" = <b>"+Math.round(sh*100)+"%</b> e ndërtesës. Janë <b>"+
+    (Math.round(m2now/10)*10).toLocaleString("en-GB")+" m²</b> nga "+Math.round(gfa).toLocaleString("en-GB")+
+    " m² apartamente, ose <b>"+Math.round(floors)+" kate</b> mbi "+(ST.cov*100)+"% të truallit. "+
+    "Vlera e drejtë (30%) është <b>"+eurk(Math.round(fair/5000)*5000)+"</b>. Kërko "+
+    eurk(Math.round(fair/5000)*5000)+", ose <b>"+needW.toLocaleString("en-GB")+
+    " m²</b> apartamente të zgjedhura."+
     (ST.over?" <b style='color:#a8482c'>Oferta kalon të gjithë ndërtesën — kontrollo njësinë.</b>":"");
 
   var sT=shareFor(ST.target,ST.h), hT=heightFor(ST.target,sh);
-  $("goal").innerHTML="Për të arritur <b>"+eurk(ST.target)+"</b>: <b>"+
+  $("goal").innerHTML="Për <b>"+eurk(ST.target)+"</b>: <b>"+
     (sT>1?">100%":Math.round(sT*100)+"%")+"</b> në lartësinë "+ST.h.toFixed(2)+
-    (hT===null?" — ose asnjë lartësi 2–6 në "+Math.round(sh*100)+"%."
-              :" — ose <b>"+hT.toFixed(1)+"</b> në "+Math.round(sh*100)+"% aktuale.");
+    (hT===null?" — ose asnjë lartësi 2–6 me "+Math.round(sh*100)+"%."
+              :" — ose <b>"+hT.toFixed(1)+"</b> me "+Math.round(sh*100)+"%.");
   var gap=0.30-sh, needH=0.30*ST.h/sh;
   $("mind").innerHTML=gap<=0
-    ? "Asgjë për të rregulluar: oferta është në ose mbi normën 30%."
-    : "Diferenca <b>"+Math.round(gap*100)+" pikë</b> është <b>"+
-      Math.round(gap*gfa).toLocaleString("en-GB")+" m²</b> me cilësi mesatare. Nëse paguhet me apartamentet më të këqija, "+
-      "e njëjta vlerë kërkon <b>"+needW.toLocaleString("en-GB")+" m²</b> — "+
-      Math.round((needW/m2fair-1)*100)+"% më shumë sipërfaqe. "+
+    ? "Asgjë për të rregulluar: oferta është në ose mbi 30%."
+    : "Mungojnë <b>"+Math.round(gap*100)+" pikë</b>: <b>"+
+      Math.round(gap*gfa).toLocaleString("en-GB")+" m²</b> me cilësi mesatare. Me apartamentet më të dobëta duhen <b>"+
+      needW.toLocaleString("en-GB")+" m²</b> — "+Math.round((needW/m2fair-1)*100)+"% më shumë sipërfaqe. "+
       (needH<=6
-        ? "Lartësia e mbyll: do të duhej intensiteti <b>"+needH.toFixed(1)+"</b> në vend të "+ST.h.toFixed(2)+"."
-        : "Lartësia nuk e mbyll: do të duhej intensiteti <b>"+needH.toFixed(1)+"</b>, dhe më i larti i parë këtu është 6.");
+        ? "Lartësia e zgjidh: duhet intensiteti <b>"+needH.toFixed(1)+"</b> në vend të "+ST.h.toFixed(2)+"."
+        : "Lartësia nuk mjafton: duhet intensiteti <b>"+needH.toFixed(1)+"</b>, ndërsa maksimumi këtu është 6.");
 
   updateTicks();
   var v0=net(0.30*gfa,effPrice(),0), vN=value(0.30,ST.h,1,ST.years,ST.area);
@@ -936,10 +938,10 @@ function drawOpts(){
   s+="<line x1='"+L+"' y1='"+Y+"' x2='"+R+"' y2='"+Y+"' stroke='#dcd6ca'/>";
   s+="<text x='"+L+"' y='"+(Y+26)+"' class='axis'>€0</text>";
   var pts=[
-    {v:land,n:"trualli kërkon",c:"#9b968c",a:"start"},
+    {v:land,n:"Çmimi i truallit",c:"#9b968c",a:"start"},
     {v:offer,n:"oferta",c:"#b5734f",a:"middle"},
-    {v:fair,n:"e drejta 30%",c:"#1f5f5b",a:"middle"},
-    {v:reg,n:"kërkesa 40%",c:"#7fb3ac",a:"end"}
+    {v:fair,n:"Vlera e drejtë 30%",c:"#1f5f5b",a:"middle"},
+    {v:reg,n:"Kërkesa 40%",c:"#7fb3ac",a:"end"}
   ];
   pts.forEach(function(p,i){
     var x=X(p.v);
@@ -956,6 +958,11 @@ function drawOpts(){
   });
   $("optlist").innerHTML=list;
 }
+
+["land","h","covs","units","yrs","price","target","amt"].forEach(function(id){
+  var el=$(id); if(!el)return;
+  el.addEventListener("change",function(){buildSurface();heavyNow();});
+});
 
 /* ---------- persistence ---------- */
 var KEY="plotvalue-v1";
@@ -982,7 +989,7 @@ function syncUI(){
   $("yrs").value=ST.years;$("yrv").textContent=ST.years;
   $("price").value=ST.price;$("pricev").textContent=eur(ST.price);
   $("target").value=ST.target;$("targetv").textContent=eurk(ST.target);
-  $("amtlabel").textContent=ST.mode==="cash"?"Shuma në dorë":
+  $("amtlabel").textContent=ST.mode==="cash"?"Shuma":
     ST.mode==="share"?"Pjesa e ndërtesës":"Metra katrorë apartamente";
 }
 
@@ -1007,7 +1014,7 @@ function syncUI(){
     drag=true;svg.classList.add("drag");svg.setPointerCapture(e.pointerId);move(e);e.preventDefault();
   });
   svg.addEventListener("pointermove",function(e){if(drag){move(e);e.preventDefault();}});
-  svg.addEventListener("pointerup",function(){drag=false;svg.classList.remove("drag");});
+  svg.addEventListener("pointerup",function(){drag=false;svg.classList.remove("drag");heavyNow();});
   svg.addEventListener("pointercancel",function(){drag=false;svg.classList.remove("drag");});
 })();
 
@@ -1020,7 +1027,7 @@ function updateTicks(){
 }
 
 
-load();syncUI();buildSurface();readAmount();render();
+load();syncUI();buildSurface();readAmount();heavyNow();render();
 
 })();
 </script>
